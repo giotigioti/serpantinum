@@ -8,7 +8,10 @@
     "tab_emojis": "الرموز التعبيرية",
     "tab_files": "الملفات",
     "search_run": "ابحث في {provider}",
-    "search_hint": "اكتب للبحث في {provider}"
+    "search_hint": "اكتب للبحث في {provider}",
+    "tab_windows": "النوافذ",
+    "placeholder_windows": "ابحث في النوافذ المفتوحة...",
+    "window_workspace": "مساحة العمل {ws}"
   },
   "calendar": {
     "days": {
@@ -84,7 +87,8 @@
       "reboot": "إعادة تشغيل النظام",
       "poweroff": "إيقاف تشغيل النظام",
       "redactor": "فتح محرر تخطيط عناصر سطح المكتب أو تبديله",
-      "lock_redactor": "تبديل محرر تخطيط شاشة القفل أو فتحه أو إغلاقه"
+      "lock_redactor": "تبديل محرر تخطيط شاشة القفل أو فتحه أو إغلاقه",
+      "colorpicker": "التقط لونًا من الشاشة وانسخه إلى الحافظة"
     },
     "starting_daemon": "خدمة الخلفية لا تعمل. جارٍ بدء serpantinumd في الخلفية...",
     "usage": "الاستخدام: serpantinum [أمر] [خيارات...]",
@@ -192,11 +196,13 @@
             "classic": "كلاسيكي",
             "minimal": "بسيط",
             "text": "نص",
-            "button": "زر"
+            "button": "زر",
+            "christmas": "عيد الميلاد"
           },
           "text": "نص وأيقونة نقيان بدون خلفية",
           "title": "نمط البطارية",
-          "button": "زر تفاعلي على شكل حبة مع خلفية"
+          "button": "زر تفاعلي على شكل حبة مع خلفية",
+          "christmas": "بطارية بشكل عصا الحلوى بغطاء ثلجي"
         }
       },
       "bt": {
@@ -213,10 +219,12 @@
           "desc": "اختر المظهر البصري لوحدة البلوتوث",
           "name": {
             "button": "زر",
-            "text": "نص"
+            "text": "نص",
+            "christmas": "عيد الميلاد"
           },
           "text": "نص وأيقونة نقيان بدون خلفية",
-          "title": "النمط"
+          "title": "النمط",
+          "christmas": "كبسولة احتفالية بغطاء ثلجي وبهشية"
         }
       },
       "config": {
@@ -247,10 +255,12 @@
           "desc": "اختر المظهر البصري لوحدة لوحة المفاتيح",
           "name": {
             "button": "زر",
-            "text": "نص"
+            "text": "نص",
+            "christmas": "عيد الميلاد"
           },
           "text": "نص وأيقونة نقيان بدون خلفية",
-          "title": "النمط"
+          "title": "النمط",
+          "christmas": "كبسولة احتفالية بغطاء ثلجي وبهشية"
         }
       },
       "modules": {
@@ -269,8 +279,11 @@
             "name": {
               "badge": "مصفوفة نقطية (Dot Matrix)",
               "classic": "كلاسيكي",
-              "material": "ماتيريال"
-            }
+              "material": "ماتيريال",
+              "pill": "كبسولة",
+              "christmas": "عيد الميلاد"
+            },
+            "christmas": "ساعة احتفالية مع البهشية وتساقط الثلج"
           }
         },
         "tray": "صينية النظام (Tray)",
@@ -283,8 +296,16 @@
             "name": {
               "numbers": "أرقام",
               "pacman": "باكمان",
-              "pills": "حبات"
-            }
+              "pills": "حبات",
+              "morph": "تحوّل",
+              "trace": "مسار",
+              "christmas": "عيد الميلاد",
+              "christmas_2": "هدايا عيد الميلاد"
+            },
+            "morph": "أشكال متحولة معبرة",
+            "trace": "عقد متصلة مع نبض متنقل",
+            "christmas": "إكليل من مصابيح عيد الميلاد المتوهجة",
+            "christmas_2": "هدايا مغلفة تُفتح على مساحة العمل النشطة"
           }
         },
         "clock": "الساعة",
@@ -312,10 +333,16 @@
       },
       "sysmon": {
         "style": {
-          "circle": "دائري",
+          "circle": "حلقات تقدم بسيطة",
           "desc": "المظهر البصري لحلقات تقدم المراقبة",
           "title": "نمط الحلقات",
-          "wave": "موجة"
+          "wave": "حلقات مملوءة بموجة سائلة",
+          "name": {
+            "wave": "موجة",
+            "circle": "دائري",
+            "christmas": "عيد الميلاد"
+          },
+          "christmas": "حلقات زينة مع تقدم بشكل عصا الحلوى"
         },
         "items": {
           "title": "الإحصائيات",
@@ -379,10 +406,12 @@
           "desc": "اختر المظهر البصري لوحدة التحكم بالصوت",
           "name": {
             "button": "زر",
-            "text": "نص"
+            "text": "نص",
+            "christmas": "عيد الميلاد"
           },
           "text": "نص وأيقونة نقيان بدون خلفية",
-          "title": "النمط"
+          "title": "النمط",
+          "christmas": "كبسولة احتفالية بغطاء ثلجي وبهشية"
         }
       },
       "width": {
@@ -408,10 +437,12 @@
           "desc": "اختر المظهر البصري لوحدة الشبكة",
           "name": {
             "button": "زر",
-            "text": "نص"
+            "text": "نص",
+            "christmas": "عيد الميلاد"
           },
           "text": "نص وأيقونة نقيان بدون خلفية",
-          "title": "النمط"
+          "title": "النمط",
+          "christmas": "كبسولة احتفالية بغطاء ثلجي وبهشية"
         }
       },
       "workspaces": {
@@ -461,6 +492,18 @@
         "preview": {
           "title": "عنوان الأغنية",
           "author": "Song author"
+        },
+        "style": {
+          "title": "نمط الوسائط",
+          "desc": "اختر المظهر البصري لوحدة الوسائط",
+          "name": {
+            "classic": "كلاسيكي",
+            "ambient": "محيطي",
+            "christmas": "عيد الميلاد"
+          },
+          "classic": "صورة مصغرة للألبوم على خلفية بسيطة",
+          "ambient": "غلاف ألبوم ضبابي خلف أزرار التحكم",
+          "christmas": "مشغل مثلج مع إكليل وثلج متساقط"
         }
       },
       "thickness": {
@@ -475,17 +518,49 @@
           "launcher": "المشغّل",
           "night_light": "الضوء الليلي",
           "caffeine": "الكافيين",
-          "shuffle": "خلفية عشوائية"
+          "shuffle": "خلفية عشوائية",
+          "color_picker": "منتقي الألوان",
+          "clipboard": "الحافظة"
         },
         "style": {
           "title": "النمط",
           "desc": "اختر المظهر المرئي لوحدة القائمة",
           "name": {
             "button": "زر",
-            "icon": "أيقونة"
+            "icon": "أيقونة",
+            "christmas": "عيد الميلاد"
           },
           "button": "أزرار أيقونات تفاعلية مع خلفية",
-          "icon": "أيقونات نظيفة بدون خلفية"
+          "icon": "أيقونات نظيفة بدون خلفية",
+          "christmas": "أزرار زينة معلقة مع قبعة بابا نويل"
+        }
+      },
+      "weather": {
+        "style": {
+          "title": "نمط الطقس",
+          "desc": "اختر مظهر وحدة الطقس",
+          "name": {
+            "default": "افتراضي",
+            "christmas": "عيد الميلاد"
+          },
+          "default": "أيقونة الطقس مع درجة الحرارة الحالية",
+          "christmas": "درجة حرارة مثلجة مع تساقط الثلج وقبعة بابا نويل"
+        },
+        "show_icon": {
+          "title": "عرض الأيقونة",
+          "desc": "عرض أيقونة الطقس بجانب درجة الحرارة"
+        }
+      },
+      "tray": {
+        "style": {
+          "title": "نمط علبة النظام",
+          "desc": "اختر المظهر المرئي لعلبة النظام",
+          "name": {
+            "default": "افتراضي",
+            "christmas": "عيد الميلاد"
+          },
+          "default": "أيقونات علبة بسيطة",
+          "christmas": "يحصل كل تطبيق على زينة احتفالية خاصة به"
         }
       }
     },
@@ -701,7 +776,8 @@
       },
       "root": "الجذر",
       "title": "اختر صورة",
-      "done": "تم"
+      "done": "تم",
+      "default": "افتراضي"
     },
     "font_picker": {
       "input_placeholder": "بحث...",
@@ -741,6 +817,10 @@
       "quickactions": {
         "desc": "تمكين نافذة الإجراءات السريعة العائمة",
         "title": "الإجراءات السريعة"
+      },
+      "daily_ping": {
+        "title": "إشارة يومية",
+        "desc": "إرسال طلب فارغ واحد يوميًا لحساب عدد المستخدمين النشطين. لا تُرفق أي بيانات"
       },
       "screenshot_on_release": {
         "desc": "التقاط الشاشة فور الانتهاء من التحديد بزر الفأرة دون الحاجة للنقر على زر الالتقاط",
@@ -789,6 +869,9 @@
           "desc": "أضف إعدادًا مسبقًا من ملف JSON. استخدم زر التصدير في أي إعداد مسبق لحفظ نسخة قابلة للمشاركة",
           "picker": "اختيار ملف الإعداد المسبق",
           "title": "استيراد الإعدادات المسبقة وتصديرها"
+        },
+        "system": {
+          "christmas": "عيد الميلاد"
         }
       }
     },
@@ -901,8 +984,13 @@
         "title": "عدم الإزعاج"
       },
       "empty_graphic": {
-        "desc": "عرض رسم القطة النائمة في مركز الإشعارات عندما يكون فارغًا",
-        "title": "حركة المركز الفارغ"
+        "desc": "إظهار صورة في مركز الإشعارات عندما يكون فارغًا",
+        "title": "إظهار صورة",
+        "custom": {
+          "title": "صورة مخصصة",
+          "desc": "اختر الصورة المعروضة في مركز الإشعارات الفارغ",
+          "reset": "استخدام الافتراضي"
+        }
       },
       "right_click_close": {
         "title": "الإغلاق بالنقر الأيمن",
@@ -946,7 +1034,47 @@
         "title": "المؤثر الصوتي"
       },
       "test": "إرسال إشعار تجريبي",
-      "test_desc": "هذا إشعار تجريبي لاختبار الصوت والموقع البصري"
+      "test_desc": "هذا إشعار تجريبي لاختبار الصوت والموقع البصري",
+      "style": {
+        "classic": "كلاسيكي",
+        "material": "ماتيريال",
+        "christmas": "عيد الميلاد",
+        "preview_summary": "رسالة جديدة",
+        "preview_body": "لنشرب القهوة لاحقًا اليوم",
+        "default": {
+          "title": "الإشعارات العادية",
+          "desc": "اختر مظهر إشعارات التطبيقات العادية"
+        },
+        "screenshot": {
+          "title": "إشعارات لقطات الشاشة",
+          "desc": "اختر مظهر إشعارات اللقطات المحفوظة"
+        },
+        "weather": {
+          "title": "إشعارات الطقس",
+          "desc": "اختر مظهر تنبيهات الطقس والتوقعات"
+        },
+        "battery": {
+          "title": "إشعارات البطارية",
+          "desc": "اختر مظهر تحذيرات البطارية"
+        },
+        "update": {
+          "title": "إشعارات التحديث",
+          "desc": "اختر مظهر إشعارات تحديث Serpantinum"
+        },
+        "preview_weather_summary": "أمطار غزيرة قريبًا",
+        "preview_weather_body": "يبدأ المطر خلال 20 دقيقة تقريبًا",
+        "preview_battery_summary": "البطارية منخفضة",
+        "preview_battery_body": "متبقٍ 15%",
+        "preview_update_summary": "يتوفر تحديث",
+        "preview_update_body": "إصدار جديد من Serpantinum جاهز",
+        "tab": {
+          "default": "عادية",
+          "screenshot": "لقطة شاشة",
+          "weather": "الطقس",
+          "battery": "البطارية",
+          "update": "تحديث"
+        }
+      }
     },
     "osd": {
       "airplane": {
@@ -1027,7 +1155,9 @@
       "theme_wallpapers": "الخلفيات",
       "general_main": "عام",
       "general_presets": "الإعدادات المسبقة",
-      "general_weather": "الطقس"
+      "general_weather": "الطقس",
+      "notifications_main": "الإشعارات",
+      "notifications_styles": "الأنماط"
     },
     "theme": {
       "colors": {
@@ -1050,6 +1180,14 @@
         "select_dir": "اختر مجلدًا...",
         "select_wallpaper": "اختر الخلفية",
         "title": "مجلد الخلفيات",
+        "carousel": {
+          "title": "دوّامة الخلفيات",
+          "desc": "اعرض خلفية عشوائية من المجلد وفق جدول زمني، مع المرور على جميع الخلفيات قبل أي تكرار",
+          "interval": {
+            "title": "فترة التغيير",
+            "desc": "الثواني بين تغييرات الخلفية، من 10 ثوانٍ حتى أسبوع"
+          }
+        },
         "transition": {
           "mode": {
             "title": "الانتقال",
@@ -1129,6 +1267,12 @@
             "bottom_left": "من أسفل اليسار",
             "bottom_right": "من أسفل اليمين"
           }
+        },
+        "search_provider": {
+          "title": "مزوّد البحث عن الخلفيات",
+          "desc": "المكان الذي يبحث فيه منتقي الخلفيات عن خلفيات عبر الإنترنت",
+          "ddg": "DuckDuckGo",
+          "wallhaven": "Wallhaven"
         }
       },
       "element_opacity": {
@@ -1142,6 +1286,10 @@
           "blur": "تمويه",
           "liquid": "زجاج سائل"
         }
+      },
+      "christmas_decorations": {
+        "title": "تفعيل زينة عيد الميلاد",
+        "desc": "تزيين نافذة الشبكة ولوحة المعلومات ولوحة النظام ونوافذ الواجهة الأخرى للأعياد"
       },
       "apps": {
         "loading": "جارٍ البحث عن التطبيقات المثبتة...",
@@ -1418,7 +1566,11 @@
   },
   "installer": {
     "auth": {
-      "error_failed": "فشلت المصادقة."
+      "error_failed": "فشلت المصادقة.",
+      "title": "مطلوب صلاحيات المسؤول",
+      "prompt": "أدخل كلمة مرور sudo للمتابعة",
+      "verifying": "جارٍ التحقق من بيانات الاعتماد...",
+      "hint": "اضغط Enter للمصادقة أو Esc للعودة"
     },
     "deploy": {
       "configuring_sddm": "جارٍ تكوين مدير الجلسات SDDM...",
@@ -1447,7 +1599,7 @@
       "default_os": "نظام لينكس",
       "error_not_found": "تعذر اكتشاف نظام التشغيل. لم يتم العثور على /etc/os-release.",
       "error_root": "خطأ: لا تقم بتشغيل هذا السكربت مباشرة بصلاحيات root/sudo. شغله كمستخدم عادي.",
-      "error_unsupported": "نظام التشغيل غير مدعوم: {os}",
+      "error_unsupported": "نظام التشغيل غير مدعوم ({os}). يدعم Serpantinum كلاً من Arch Linux وFedora وVoid Linux وGentoo ومشتقاتها.",
       "unknown_cpu": "معالج غير معروف",
       "unknown_gpu": "كرت شاشة غير معروف / آلة افتراضية"
     },
@@ -1504,7 +1656,104 @@
       "telegram": "تيليجرام:",
       "twitter": "تويتر / X:",
       "unsupported_compositor": "مدير نوافذ غير مدعوم",
-      "user": "المستخدم الحالي:"
+      "user": "المستخدم الحالي:",
+      "section_system": "النظام",
+      "section_links": "الروابط",
+      "section_config": "الإعدادات",
+      "section_actions": "الإجراءات",
+      "mode_fresh": "تثبيت جديد",
+      "mode_current": "تحديث",
+      "mode_legacy": "ترحيل إصدار قديم",
+      "status_enabled": "مفعّل",
+      "status_disabled": "معطّل",
+      "status_yes": "نعم",
+      "status_no": "لا",
+      "status_wayland": "Wayland",
+      "status_x11": "X11 / افتراضي",
+      "status_full_pack": "الحزمة الكاملة",
+      "status_random_pack": "3 عشوائية",
+      "status_none_selected": "لم يتم التحديد",
+      "status_missing_count": "{missing} مفقودة",
+      "status_all_installed": "الكل مثبت",
+      "action_inspect": "فحص",
+      "action_configure": "تكوين",
+      "action_toggle": "تبديل",
+      "pkg_title": "نظرة عامة على تثبيت الحزم",
+      "pkg_tab_all": "الكل",
+      "pkg_tab_missing": "المفقودة",
+      "pkg_tab_installed": "المثبتة",
+      "pkg_search_placeholder": "اضغط / لتصفية الحزم",
+      "pkg_search_empty": "لا توجد حزم تطابق الفلتر",
+      "pkg_badge_installed": "مثبتة",
+      "pkg_badge_missing": "سيتم التثبيت",
+      "pkg_summary": "{total} إجمالي · {installed} مثبتة · {missing} للتثبيت",
+      "compositors_subtitle": "{count} محدد",
+      "compositors_hint": "Space أو Enter للتبديل · Esc عند الانتهاء",
+      "sddm_hint": "يسار/يمين أو Enter للتبديل · Esc عند الانتهاء",
+      "preview_badge": "معاينة · دون تغييرات",
+      "preview_state_hint": "تبديل النمط",
+      "preview_reboot_notice": "نمط المعاينة: تم تخطي إعادة تشغيل النظام.",
+      "hint_navigate": "تنقل",
+      "hint_switch": "تغيير / تبديل",
+      "hint_select": "تحديد",
+      "hint_quit": "خروج",
+      "hint_back": "رجوع",
+      "hint_search": "بحث",
+      "hint_filter": "تصفية",
+      "hint_toggle_log": "إظهار/إخفاء السجل",
+      "hint_scroll": "تمرير",
+      "progress_installing": "جارٍ تثبيت Serpantinum",
+      "progress_updating": "جارٍ تحديث Serpantinum",
+      "progress_reinstalling": "جارٍ إعادة تثبيت Serpantinum",
+      "progress_uninstalling": "جارٍ إلغاء تثبيت Serpantinum",
+      "progress_step_of": "الخطوة {current} من {total}",
+      "progress_steps_title": "خطوات التثبيت",
+      "progress_output_title": "المخرجات المباشرة",
+      "progress_waiting_input": "مطلوب إدخال — اكتب الرد واضغط Enter",
+      "progress_skipped": "تم التخطي",
+      "progress_failed_title": "فشلت الخطوة",
+      "progress_retry": "إعادة محاولة الخطوة",
+      "progress_continue": "المتابعة على أي حال",
+      "progress_abort": "الخروج من المثبّت",
+      "progress_log_saved": "تم حفظ السجل الكامل في {path}",
+      "complete_title_install": "اكتمل التثبيت",
+      "complete_title_update": "اكتمل التحديث",
+      "complete_title_reinstall": "اكتملت إعادة التثبيت",
+      "complete_title_uninstall": "اكتمل إلغاء التثبيت",
+      "complete_summary": "الملخص",
+      "complete_version": "الإصدار",
+      "complete_compositors": "مديرو النوافذ",
+      "complete_sddm": "SDDM",
+      "complete_wallpapers": "الخلفيات",
+      "complete_duration": "الوقت المنقضي",
+      "btn_restart": "إعادة التشغيل الآن",
+      "btn_exit": "الخروج إلى سطر الأوامر",
+      "btn_return_menu": "العودة إلى القائمة",
+      "terminal_too_small": "نافذة الطرفية صغيرة جدًا. قم بتكبيرها إلى {cols}×{rows} على الأقل.",
+      "social": "التواصل:",
+      "compositors_row": "مديرو النوافذ المستهدفون",
+      "packages_row": "نظرة عامة على الحزم",
+      "pkg_count_short": "{count} حزمة",
+      "hint_fast_forward": "تقديم سريع",
+      "preview_mode_switched": "نمط المعاينة: {mode}"
+    },
+    "steps": {
+      "prepare": "تهيئة القياس عن بُعد والبيئة",
+      "migrate": "ترحيل الإعدادات القديمة",
+      "backup": "نسخ إعدادات مديري النوافذ الحالية احتياطيًا",
+      "deps": "تثبيت حزم النظام والخطوط",
+      "ski": "تثبيت مدير الملفات Ski",
+      "audio": "تثبيت محرك الصوت من Serpantinum",
+      "gamma": "تثبيت مرشح الضوء الأزرق من Serpantinum",
+      "core": "تثبيت الخدمات الأساسية من Serpantinum",
+      "deploy": "نشر إعدادات الواجهة ومديري النوافذ",
+      "sddm": "تكوين مدير العرض SDDM",
+      "wallpapers": "تثبيت حزمة الخلفيات",
+      "config": "تهيئة الإعدادات والخدمات",
+      "finalize": "حفظ حالة الإصدار والإنهاء",
+      "uninstall_stop": "إيقاف Serpantinum والخدمات الخلفية",
+      "uninstall_reset": "إعادة تعيين سمات التطبيقات وإعدادات Qt الافتراضية",
+      "uninstall_remove": "إزالة ملفات وإعدادات Serpantinum"
     },
     "audio": {
       "building": "لا يوجد محرك صوت مُجمَّع مسبقًا لهذا النظام، جارٍ البناء من المصدر...",
@@ -1872,16 +2121,20 @@
       "ocr_missing_body": "افتح إعدادات لقطة الشاشة لتثبيت لغة.",
       "ocr_uncertain_title": "تم نسخ النص، لكنه قد لا يكون دقيقًا",
       "ocr_language_hint": "قد يكون النص بلغة غير مثبّتة. أضف لغات من إعدادات لقطة الشاشة.",
-      "ocr_open_settings": "فتح الإعدادات"
+      "ocr_open_settings": "فتح الإعدادات",
+      "color_copied_title": "تم نسخ اللون"
     },
     "qr_not_found": "لم يتم العثور على رمز QR.",
     "qr_timeout": "انتهت مهلة الفحص أو فشل.",
     "select_region": "حدد المنطقة المراد التقاطها",
-    "video_mode": "انقر على تسجيل (يتولى المدخل تحديد المنطقة)"
+    "video_mode": "انقر على تسجيل (يتولى المدخل تحديد المنطقة)",
+    "color_picker": {
+      "copied": "تم النسخ"
+    }
   },
   "start": {
     "made_by": "صُنع بواسطة @{author}",
-    "start_preview": "بدء المعاينة",
+    "hold_to_start": "اضغط مطولًا للبدء",
     "tagline": "واجهة سطح مكتب صُممت من أجل",
     "title": "Serpantinum",
     "welcome": "مرحبًا بك",
@@ -2092,6 +2345,8 @@
       "no_results": "لم يتم العثور على شيء"
     },
     "settings": {
+      "snakeLength": "الطول",
+      "snakeSpeed": "السرعة",
       "lyricsAlignment": "محاذاة الكلمات",
       "lyricsLines": "عدد الأسطر",
       "textContent": "النص",
@@ -2107,6 +2362,7 @@
       "name": "التحكم بالنظام"
     },
     "types": {
+      "snake": "ثعبان",
       "battery": "البطارية",
       "clock": "الساعة",
       "github": "GitHub",
@@ -2305,5 +2561,9 @@
   },
   "osd": {
     "keyboard_layout": "تخطيط لوحة المفاتيح"
+  },
+  "whatsnew": {
+    "title": "ما الجديد",
+    "exit": "خروج"
   }
 }

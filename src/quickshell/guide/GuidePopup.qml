@@ -16,10 +16,13 @@ Item {
     focus: true
 
     readonly property bool isGuidePopup: true
+    property int openModalCount: 0
+    readonly property bool handlesEscape: searchActive || openModalCount > 0 || focusInContent()
     readonly property bool compact: width < s(780)
 
     signal requestLoad(int order)
     signal releaseTab(int order)
+    signal dismissRequested()
 
     property int settledSlot: -1
     property var slotLoaded: ({})
@@ -670,7 +673,17 @@ Item {
         { id: "Dock", key: "dock", name: "Dock", icon: "󰮯", file: "DockTab.qml" },
         { id: "Launcher", key: "launcher", name: "Launcher", icon: "󰵆", file: "LauncherTab.qml" },
         { id: "On-Screen Display", key: "osd", name: "On-Screen Display", icon: "󰕾", file: "OnScreenDisplayTab.qml" },
-        { id: "Notifications", key: "notifications", name: "Notifications", icon: "󰂚", file: "notifications/NotificationsTab.qml" },
+        {
+            id: "Notifications",
+            key: "notifications",
+            name: "Notifications",
+            icon: "󰂚",
+            file: "notifications/NotificationsTab.qml",
+            subtabs: [
+                { id: "NotificationsMain", key: "notifications_main", name: "Notifications", icon: "󰂚", file: "notifications/NotificationsTab.qml" },
+                { id: "NotificationsStyles", key: "notifications_styles", name: "Styles", icon: "󰏘", file: "notifications/NotificationsStylesTab.qml" }
+            ]
+        },
         { id: "Screenshot", key: "screenshot", name: "Screenshot", icon: "󰹑", file: "screenshot/ScreenshotTab.qml" },
         { id: "Wellbeing", key: "wellbeing", name: "Wellbeing", icon: "󰄉", separatorBefore: true, file: "wellbeing/DigitalWellbeingTab.qml" },
         { id: "Idle", key: "idle", name: "Idle", icon: "󰒲", file: "IdleTab.qml" },
@@ -699,11 +712,38 @@ Item {
     }
 
     function dismissHost() {
+        root.dismissRequested();
         if (typeof masterWindow !== "undefined" && masterWindow.switchWidget) {
             masterWindow.switchWidget("hidden", "");
-        } else {
-            Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/qs_manager.sh", "close"]);
+        } else if (typeof ShellRouter !== "undefined" && typeof ShellRouter.close === "function") {
+            ShellRouter.close("guide");
         }
+    }
+
+    function activate(arg) {
+        if (arg !== undefined && arg !== null && String(arg) !== "") {
+            gotoTab(arg);
+        }
+    }
+
+    function handleEscape() {
+        if (root.openModalCount > 0) {
+            return true;
+        }
+        if (root.searchActive) {
+            if (root.searchQuery !== "") {
+                root.searchQuery = "";
+                if (contentArea.searchInput) contentArea.searchInput.text = "";
+            } else {
+                root.closeSearch();
+            }
+            return true;
+        }
+        if (root.focusInContent()) {
+            root.forceActiveFocus();
+            return true;
+        }
+        return false;
     }
 
     function s(val) {
@@ -800,7 +840,13 @@ Item {
 
     function focusInContent() {
         let f = root.Window.window ? root.Window.window.activeFocusItem : null;
-        return !!f && f !== root;
+        if (!f || f === root) return false;
+        let p = f.parent;
+        while (p) {
+            if (p === root) return true;
+            p = p.parent;
+        }
+        return false;
     }
 
     function moveFocus(forward) {
@@ -827,14 +873,12 @@ Item {
     }
 
     function activeFlickable() {
-        let queue = [contentArea];
-        while (queue.length > 0) {
-            let it = queue.shift();
-            if (it.visible === false) continue;
-            if (it !== contentArea && it.contentY !== undefined && it.contentHeight !== undefined && it.contentItem !== undefined) return it;
-            for (let i = 0; i < it.children.length; i++) queue.push(it.children[i]);
-        }
-        return null;
+        let tab = activeTabItem();
+        return (tab && tab.primaryFlickable) ? tab.primaryFlickable : null;
+    }
+
+    function activeTabItem() {
+        return contentArea ? contentArea.currentActiveItem() : null;
     }
 
     function scrollPage(kind) {
@@ -974,6 +1018,7 @@ Item {
             introContent = 0.0;
             introTabs = 0.0;
             searchActive = false;
+            openModalCount = 0;
             searchQuery = "";
             searchSelectedIndex = -1;
             if (contentArea.searchInput) contentArea.searchInput.text = "";
@@ -1021,16 +1066,7 @@ Item {
     Keys.onPressed: (event) => {
         let plain = !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier));
         if (event.key === Qt.Key_Escape) {
-            if (root.searchActive) {
-                if (root.searchQuery !== "") {
-                    root.searchQuery = "";
-                    if (contentArea.searchInput) contentArea.searchInput.text = "";
-                } else {
-                    root.closeSearch();
-                }
-            } else if (root.focusInContent()) {
-                root.forceActiveFocus();
-            } else {
+            if (!root.handleEscape()) {
                 root.dismissHost();
             }
             event.accepted = true;
@@ -1043,7 +1079,10 @@ Item {
             event.accepted = true;
         } else if ((event.key === Qt.Key_Left || event.key === Qt.Key_Right) && plain) {
             let dir = (event.key === Qt.Key_Right) !== I18n.rtl ? 1 : -1;
-            if (!root.searchActive && !root.focusInContent()) { if (dir > 0) root.nextTab(); else root.prevTab(); }
+            if (!root.searchActive && !root.focusInContent()) {
+                let tab = root.activeTabItem();
+                if (tab && typeof tab.handleHorizontalKey === "function") tab.handleHorizontalKey(dir);
+            }
             event.accepted = !root.searchActive;
         } else if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && root.searchActive) {
             root.activateSelectedSearch();

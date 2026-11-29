@@ -8,15 +8,15 @@ import Quickshell
 import Quickshell.Io
 import "../"
 import "../reusables"
+import "."
 
-Item {
+HostedPanel {
     id: window
-    visible: false
     width: Screen.width
-    focus: true
 
-    function s(val) {
-        return Scaler.s(val);
+    function activate(arg) {
+        window.widgetArg = (arg !== undefined && arg !== null) ? String(arg) : "";
+        window.refreshForDisplay();
     }
 
     readonly property string scriptDir: Caching.serpantinumDir + "/scripts/wallpaper"
@@ -54,26 +54,12 @@ Item {
     property string _lastFilterApplied: ""
     property int _lastProxyVersion: -1
 
-    property var configSettings: Config.rawSettings
-    property string srcDir: {
-        let dummy = configSettings;
-        return Config.getSetting("wallpaperDir", "") || Config.getSetting("wallpaper_dir", "") || Quickshell.env("WALLPAPER_DIR") || (Quickshell.env("HOME") + "/Pictures/Wallpapers");
-    }
+    readonly property string srcDir: Wallpaper.wallpaperDir
 
     onSrcDirChanged: {
         window.initialFocusSet = false;
         window.syncFromSrcModel();
         window.triggerIndexer();
-    }
-
-    Connections {
-        target: Config
-        function onSettingsLoaded() {
-            let dir = Config.getSetting("wallpaperDir", "") || Config.getSetting("wallpaper_dir", "") || Quickshell.env("WALLPAPER_DIR") || (Quickshell.env("HOME") + "/Pictures/Wallpapers");
-            if (dir && dir !== window.srcDir) {
-                window.srcDir = dir;
-            }
-        }
     }
 
     Timer {
@@ -107,8 +93,7 @@ Item {
     property bool isStartup: srcModel.status === FolderListModel.Loading && localProxyModel.count === 0 && videoProxyModel.count === 0
     property bool isExiting: false
     property bool isReady: visible && !isExiting
-
-    property var exitCallback: null
+    readonly property bool christmasRunning: Festive.decorations && window.visible && !window.isExiting
 
     function startExit(onFinished) {
         if (isExiting) return;
@@ -127,13 +112,7 @@ Item {
             NumberAnimation { target: view; property: "anchors.margins"; to: window.s(45); duration: 250; easing.type: Easing.InCubic }
         }
         ScriptAction {
-            script: {
-                if (window.exitCallback) {
-                    let cb = window.exitCallback;
-                    window.exitCallback = null;
-                    cb();
-                }
-            }
+            script: window.finishExit()
         }
     }
 
@@ -777,7 +756,8 @@ Item {
             Caching.getCacheDir("wallpaper"),
             Caching.getRunDir("wallpaper"),
             Caching.logDir,
-            Caching.serpantinumDir + "/scripts/wallpaper/ddg_search.sh"
+            Caching.serpantinumDir + "/scripts/wallpaper/ddg_search.sh",
+            Config.getSetting("wallpaperSearchProvider", "ddg") === "wallhaven" ? "wallhaven" : "ddg"
         ]);
         view.forceActiveFocus();
     }
@@ -1617,6 +1597,20 @@ Item {
         onStatusChanged: { if (status === FolderListModel.Ready) window.syncSearchModel() }
     }
 
+    Loader {
+        id: ambientSnowLoader
+        anchors.fill: parent
+        z: -1
+        active: Festive.decorations
+        opacity: window.isReady ? 1.0 : 0.0
+        Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+        sourceComponent: Component {
+            WallpaperAmbientSnow {
+                host: window
+            }
+        }
+    }
+
     ListView {
         id: view
         anchors.fill: parent
@@ -1929,6 +1923,32 @@ Item {
                             }
                         }
 
+                        Loader {
+                            id: videoBtnGlowLoader
+                            active: Festive.decorations && delegateRoot.isVideo
+                            visible: videoActionButton.visible
+                            opacity: videoActionButton.opacity
+                            readonly property real cu: Math.max(0.5, videoActionButton.height / 44)
+                            anchors.centerIn: videoActionButton
+                            width: videoActionButton.width + 42 * cu
+                            height: videoActionButton.height + 42 * cu
+                            transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                            sourceComponent: Component {
+                                WallpaperControlGlow {
+                                    anchors.fill: parent
+                                    targetWidth: videoActionButton.width
+                                    targetHeight: videoActionButton.height
+                                    padX: 42 * videoBtnGlowLoader.cu
+                                    padY: 42 * videoBtnGlowLoader.cu
+                                    tintColor: (delegateRoot.isPlayingVideo && window.previewPlaying) ? Festive.gold : Festive.red
+                                    active: delegateRoot.isPlayingVideo && window.previewPlaying
+                                    running: window.christmasRunning && delegateRoot.isVisuallyEnlarged
+                                    peakAlpha: 0.42
+                                    midAlpha: 0.18
+                                }
+                            }
+                        }
+
                         IconButton {
                             glassShadow: 0
                             id: videoActionButton
@@ -1938,13 +1958,48 @@ Item {
                             cornerRadius: window.s(16)
                             iconFontSize: window.s(20)
                             buttonIcon: delegateRoot.isPlayingVideo && window.previewPlaying ? "󰏤" : "󰐊"
-                            accentColor: Qt.rgba(ThemeBackend.surface0.r, ThemeBackend.surface0.g, ThemeBackend.surface0.b, 0.65)
-                            textColor: ThemeBackend.text
+                            accentColor: Festive.decorations
+                                ? (delegateRoot.isPlayingVideo && window.previewPlaying
+                                    ? Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.72)
+                                    : Qt.rgba(Qt.darker(Festive.red, 1.45).r, Qt.darker(Festive.red, 1.45).g, Qt.darker(Festive.red, 1.45).b, 0.76))
+                                : Qt.rgba(ThemeBackend.surface0.r, ThemeBackend.surface0.g, ThemeBackend.surface0.b, 0.65)
+                            textColor: Festive.decorations ? Festive.cream : ThemeBackend.text
                             opacity: (delegateRoot.isPlayingVideo && window.previewPlaying) ? (isHoveredOrHighlighted ? 0.9 : 0.18) : 0.88
                             Behavior on opacity { NumberAnimation { duration: 250 } }
                             enabled: !window.isApplying
                             onClicked: delegateRoot.toggleVideoPlay()
                             transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                        }
+
+                        Loader {
+                            id: videoBtnDecorLoader
+                            active: Festive.decorations && delegateRoot.isVideo
+                            visible: videoActionButton.visible
+                            opacity: videoActionButton.opacity
+                            anchors.fill: videoActionButton
+                            transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                            sourceComponent: Component {
+                                WallpaperButtonChristmasDecor {
+                                    anchors.fill: parent
+                                    cornerRadius: videoActionButton.cornerRadius
+                                }
+                            }
+                        }
+                    }
+
+                    Loader {
+                        id: cardChristmasLoader
+                        anchors.fill: parent
+                        active: Festive.decorations && delegateRoot.isVisuallyEnlarged
+                        sourceComponent: Component {
+                            WallpaperCardChristmasDecor {
+                                host: window
+                                cardRadius: delegateRoot.dynamicRadius
+                                skewFactor: window.skewFactor
+                                restWidth: window.itemWidth * 1.5 + window.s(4) - 2 * window.borderWidth
+                                restHeight: window.itemHeight + window.s(30) - 2 * window.borderWidth
+                                running: window.christmasRunning && delegateRoot.isVisuallyEnlarged
+                            }
                         }
                     }
 
@@ -1962,12 +2017,33 @@ Item {
                         Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutQuint } }
                         transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
 
+                        Loader {
+                            active: Festive.decorations && favoriteButton.isFavorite
+                            anchors.centerIn: parent
+                            width: favoriteButton.width + 18 * Math.max(0.5, favoriteButton.height / 30)
+                            height: width
+                            sourceComponent: Component {
+                                WallpaperControlGlow {
+                                    anchors.fill: parent
+                                    targetWidth: favoriteButton.width
+                                    targetHeight: favoriteButton.height
+                                    padX: 18 * Math.max(0.5, favoriteButton.height / 30)
+                                    padY: 18 * Math.max(0.5, favoriteButton.height / 30)
+                                    tintColor: Festive.gold
+                                    active: true
+                                    running: window.christmasRunning && favoriteButton.visible
+                                    peakAlpha: 0.45
+                                    midAlpha: 0.18
+                                }
+                            }
+                        }
+
                         Text {
                             anchors.centerIn: parent
                             text: favoriteButton.isFavorite ? "󰓎" : "󰓒"
                             font.family: ThemeBackend.iconFont
                             font.pixelSize: window.s(20)
-                            color: favoriteButton.isFavorite ? ThemeBackend.primary : ThemeBackend.text
+                            color: favoriteButton.isFavorite ? (Festive.decorations ? Festive.gold : ThemeBackend.primary) : ThemeBackend.text
                             style: Text.Outline
                             styleColor: Qt.rgba(0, 0, 0, 0.45)
                         }
@@ -1999,7 +2075,7 @@ Item {
         Behavior on anchors.topMargin { NumberAnimation { duration: 650; easing.type: Easing.OutQuint } }
         Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
         anchors.horizontalCenter: parent.horizontalCenter; z: 200; height: window.s(48); width: filterRow.width + window.s(20); radius: ThemeBackend.borderRadius
-        color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+        color: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.base, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : ThemeBackend.base, ThemeBackend.elementOpacity)
 
         WallpaperBlur {
             z: -1
@@ -2007,15 +2083,28 @@ Item {
             radius: parent.radius
         }
 
+        Loader {
+            id: barChristmasUnderLoader
+            anchors.fill: parent
+            z: 0
+            active: Festive.decorations
+            sourceComponent: Component {
+                WallpaperBarChristmasUnder {
+                    host: window
+                    barRadius: filterBarBackground.radius
+                }
+            }
+        }
+
         Row {
-            id: filterRow; anchors.centerIn: parent ? parent : undefined; spacing: window.s(8)
+            id: filterRow; z: 1; anchors.centerIn: parent ? parent : undefined; spacing: window.s(8)
 
             Rectangle {
                 id: notifDrawer; height: window.s(34)
                 property real paddingLeft: window.showSpinner ? window.s(36) : window.s(12)
                 property real targetWidth: window.showNotification ? Math.min(notifTextDrawer.implicitWidth + paddingLeft + window.s(16), window.s(300)) : 0
                 width: targetWidth; visible: width > 0.1; radius: ThemeBackend.borderRadius; clip: true; anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
+                color: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : ThemeBackend.surface0, ThemeBackend.elementOpacity)
                 Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                 Behavior on color { ColorAnimation { duration: 250 } }
 
@@ -2030,7 +2119,7 @@ Item {
                         anchors.centerIn: parent
                         width: window.s(16)
                         height: window.s(16)
-                        accentColor: ThemeBackend.text
+                        accentColor: Festive.decorations ? Festive.gold : ThemeBackend.text
                         running: window.showSpinner && window.showNotification
                         morphSpeed: 1.2
                     }
@@ -2048,7 +2137,14 @@ Item {
                 property real expandedWidth: window.s(34) + monitorSelector.implicitWidth + window.s(6)
                 width: visible ? (window.isMonitorSelectorOpen ? expandedWidth : window.s(34)) : 0
                 radius: ThemeBackend.borderRadius; clip: true; anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                color: Qt.alpha(window.isMonitorSelectorOpen ? ThemeBackend.surface2 : ThemeBackend.surface0, ThemeBackend.elementOpacity)
+                color: Qt.alpha(
+                    Festive.decorations
+                        ? (window.isMonitorSelectorOpen
+                            ? Qt.tint(ThemeBackend.surface2, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.18))
+                            : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                        : (window.isMonitorSelectorOpen ? ThemeBackend.surface2 : ThemeBackend.surface0),
+                    ThemeBackend.elementOpacity
+                )
                 Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                 Behavior on color { ColorAnimation { duration: 250 } }
 
@@ -2060,7 +2156,7 @@ Item {
                     iconSize: window.s(14)
                     accentColor: "transparent"
                     bgOpacity: ThemeBackend.elementOpacity
-                    textColor: window.isMonitorSelectorOpen ? ThemeBackend.text : ThemeBackend.subtext0
+                    textColor: window.isMonitorSelectorOpen ? (Festive.decorations ? Festive.gold : ThemeBackend.text) : ThemeBackend.subtext0
                     anchors.left: parent ? parent.left : undefined
                     anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                     paintCanvas: function(ctx, canvas) {
@@ -2092,14 +2188,43 @@ Item {
                     textFontSize: Math.round(window.s(10))
                     spacing: window.s(6)
                     bgOpacity: ThemeBackend.elementOpacity
+                    activeColor: Festive.decorations ? Festive.green : ThemeBackend.text
+                    activeTextColor: Festive.decorations ? Festive.cream : ThemeBackend.base
+                    inactiveColor: Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : ThemeBackend.surface1
                 }
             }
 
             Repeater {
                 model: window.filterData
                 delegate: Item {
+                    id: filterDelegate
                     width: (modelData.name === "Video" || modelData.name === "All" || modelData.name === "Favorites") ? window.s(34) : (modelData.name === "History" ? window.s(34) + recentModeContainer.width : (modelData.hex === "" ? filterText.contentWidth + window.s(16) : window.s(34)))
                     height: window.s(34); anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+
+                    Loader {
+                        id: filterBtnGlowLoader
+                        active: Festive.decorations && window.currentFilter === modelData.name && modelData.hex === ""
+                        readonly property real cu: Math.max(0.5, filterDelegate.height / 34)
+                        readonly property real btnW: (modelData.name === "Video" || modelData.name === "All" || modelData.name === "Favorites" || modelData.name === "History") ? window.s(34) : filterDelegate.width
+                        width: btnW + 26 * cu
+                        height: filterDelegate.height + 22 * cu
+                        x: (btnW - width) / 2
+                        anchors.verticalCenter: parent.verticalCenter
+                        sourceComponent: Component {
+                            WallpaperControlGlow {
+                                anchors.fill: parent
+                                targetWidth: filterBtnGlowLoader.btnW
+                                targetHeight: filterDelegate.height
+                                padX: 26 * filterBtnGlowLoader.cu
+                                padY: 22 * filterBtnGlowLoader.cu
+                                tintColor: Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.25))
+                                active: true
+                                running: window.christmasRunning
+                                peakAlpha: 0.36
+                                midAlpha: 0.16
+                            }
+                        }
+                    }
 
                     IconButton {
                         glassShadow: 0
@@ -2109,9 +2234,11 @@ Item {
                         cornerRadius: window.s(10)
                         buttonIcon: "󰕰"
                         iconFontSize: window.s(15)
-                        accentColor: window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
                         bgOpacity: ThemeBackend.elementOpacity
-                        textColor: window.currentFilter === modelData.name ? ThemeBackend.text : ThemeBackend.subtext0
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
                         action_highlight: window.currentFilter === modelData.name
                         onClicked: window.setFilter(modelData.name)
                     }
@@ -2124,9 +2251,11 @@ Item {
                         cornerRadius: window.s(10)
                         buttonIcon: "󰓎"
                         iconFontSize: window.s(16)
-                        accentColor: window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
                         bgOpacity: ThemeBackend.elementOpacity
-                        textColor: window.currentFilter === modelData.name ? ThemeBackend.text : ThemeBackend.subtext0
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
                         action_highlight: window.currentFilter === modelData.name
                         onClicked: window.setFilter(modelData.name)
                     }
@@ -2142,9 +2271,11 @@ Item {
                         cornerRadius: window.s(10)
                         buttonIcon: "󰦛"
                         iconFontSize: window.s(16)
-                        accentColor: window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
                         bgOpacity: ThemeBackend.elementOpacity
-                        textColor: window.currentFilter === modelData.name ? ThemeBackend.text : ThemeBackend.subtext0
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
                         action_highlight: window.currentFilter === modelData.name
                         onClicked: window.setFilter(modelData.name)
                     }
@@ -2154,11 +2285,60 @@ Item {
                         property bool shouldShow: modelData.name === "History" && window.currentFilter === "History"
                         width: shouldShow ? window.s(8) + recentModeSwitch.width : 0
                         height: window.s(34)
-                        clip: true
+                        clip: !Festive.decorations || width < (window.s(8) + recentModeSwitch.width - 0.5)
                         visible: width > 0.1
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+
+                        readonly property var activeSwitchSegment: {
+                            let opts = recentModeSwitch.options;
+                            let count = opts ? opts.length : 0;
+                            let idx = recentModeSwitch.currentIndex;
+                            let totalW = recentModeSwitch.width;
+                            if (count <= 0 || idx < 0 || idx >= count || totalW <= 0) {
+                                return { x: 0, w: 0 };
+                            }
+                            let alloc = recentModeSwitch.allocatedWidths;
+                            let hasAlloc = alloc && alloc.length === count;
+                            let segW = hasAlloc ? alloc[idx] : (totalW / count);
+                            let before = 0;
+                            for (let i = 0; i < idx; i++) {
+                                before += hasAlloc ? alloc[i] : (totalW / count);
+                            }
+                            let segX = I18n.rtl ? Math.max(0, totalW - before - segW) : before;
+                            return { x: segX, w: segW };
+                        }
+
+                        Loader {
+                            id: switchGlowLoader
+                            active: Festive.decorations
+                            visible: recentModeContainer.visible && recentModeSwitch.opacity > 0.01
+                            opacity: recentModeSwitch.opacity
+                            readonly property real cu: Math.max(0.5, recentModeSwitch.height / 34)
+                            property real glideX: recentModeContainer.activeSwitchSegment.x
+                            property real glideW: recentModeContainer.activeSwitchSegment.w
+                            Behavior on glideX { NumberAnimation { duration: 250; easing.type: Easing.OutExpo } }
+                            Behavior on glideW { NumberAnimation { duration: 250; easing.type: Easing.OutExpo } }
+                            width: glideW + 38 * cu
+                            height: recentModeSwitch.height + 24 * cu
+                            x: recentModeSwitch.x + glideX - 19 * cu
+                            anchors.verticalCenter: recentModeSwitch.verticalCenter
+                            sourceComponent: Component {
+                                WallpaperControlGlow {
+                                    anchors.fill: parent
+                                    targetWidth: switchGlowLoader.glideW
+                                    targetHeight: recentModeSwitch.height
+                                    padX: 38 * switchGlowLoader.cu
+                                    padY: 24 * switchGlowLoader.cu
+                                    tintColor: Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.28))
+                                    active: true
+                                    running: window.christmasRunning && recentModeContainer.shouldShow
+                                    peakAlpha: 0.38
+                                    midAlpha: 0.17
+                                }
+                            }
+                        }
 
                         Switch {
                             id: recentModeSwitch
@@ -2174,13 +2354,30 @@ Item {
                             enabled: !window.isApplying
                             cornerRadius: ThemeBackend.borderRadius
                             fontPixelSize: window.s(12)
-                            baseColor: ThemeBackend.surface0
+                            baseColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.18)) : ThemeBackend.surface0
                             bgOpacity: ThemeBackend.elementOpacity
-                            accentColor: ThemeBackend.mauve
+                            accentColor: Festive.decorations ? Festive.green : ThemeBackend.mauve
                             textColor: ThemeBackend.subtext0
-                            activeTextColor: ThemeBackend.crust
+                            activeTextColor: Festive.decorations ? Festive.cream : ThemeBackend.crust
                             onValueChanged: function(index, value) {
                                 window.recentMode = index === 1 ? "added" : "applied";
+                            }
+                        }
+
+                        Loader {
+                            id: switchDecorLoader
+                            active: Festive.decorations
+                            visible: recentModeContainer.visible && recentModeSwitch.opacity > 0.01
+                            opacity: recentModeSwitch.opacity
+                            anchors.fill: recentModeSwitch
+                            sourceComponent: Component {
+                                WallpaperSwitchChristmasDecor {
+                                    anchors.fill: parent
+                                    segX: recentModeContainer.activeSwitchSegment.x
+                                    segW: recentModeContainer.activeSwitchSegment.w
+                                    running: window.christmasRunning && recentModeContainer.shouldShow
+                                    cornerRadius: recentModeSwitch.cornerRadius
+                                }
                             }
                         }
                     }
@@ -2193,9 +2390,11 @@ Item {
                         cornerRadius: window.s(10)
                         buttonIcon: "󰐊"
                         iconFontSize: window.s(14)
-                        accentColor: window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
                         bgOpacity: ThemeBackend.elementOpacity
-                        textColor: window.currentFilter === modelData.name ? ThemeBackend.text : ThemeBackend.subtext0
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
                         action_highlight: window.currentFilter === modelData.name
                         onClicked: window.setFilter(modelData.name)
                     }
@@ -2267,9 +2466,11 @@ Item {
                     size: window.s(34)
                     cornerRadius: window.s(10)
                     iconSize: window.s(34)
-                    accentColor: window.isSearchPaused ? ThemeBackend.surface2 : ThemeBackend.surface0
+                    accentColor: Festive.decorations
+                        ? (window.isSearchPaused ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                        : (window.isSearchPaused ? ThemeBackend.surface2 : ThemeBackend.surface0)
                     bgOpacity: ThemeBackend.elementOpacity
-                    textColor: window.isSearchPaused ? ThemeBackend.text : ThemeBackend.subtext0
+                    textColor: window.isSearchPaused ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
                     action_highlight: window.isSearchPaused
                     paintCanvas: function(ctx, canvas) {
                         var s = window.s;
@@ -2301,9 +2502,32 @@ Item {
                 property real closedWidth: window.s(34)
                 width: isSearchOpen ? openWidth : closedWidth
                 height: window.s(34)
-                clip: true
+                clip: !Festive.decorations || width < (openWidth - 0.5)
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+
+                Loader {
+                    id: searchToggleGlowLoader
+                    active: Festive.decorations && searchContainer.isSearchOpen
+                    readonly property real cu: Math.max(0.5, searchToggleBtn.height / 34)
+                    anchors.centerIn: searchToggleBtn
+                    width: searchToggleBtn.width + 26 * cu
+                    height: searchToggleBtn.height + 22 * cu
+                    sourceComponent: Component {
+                        WallpaperControlGlow {
+                            anchors.fill: parent
+                            targetWidth: searchToggleBtn.width
+                            targetHeight: searchToggleBtn.height
+                            padX: 26 * searchToggleGlowLoader.cu
+                            padY: 22 * searchToggleGlowLoader.cu
+                            tintColor: Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.25))
+                            active: true
+                            running: window.christmasRunning
+                            peakAlpha: 0.36
+                            midAlpha: 0.16
+                        }
+                    }
+                }
 
                 CanvasIconButton {
                     glassShadow: 0
@@ -2311,9 +2535,11 @@ Item {
                     size: window.s(34)
                     cornerRadius: window.s(10)
                     iconSize: window.s(14)
-                    accentColor: searchContainer.isSearchOpen ? ThemeBackend.surface2 : ThemeBackend.surface0
+                    accentColor: Festive.decorations
+                        ? (searchContainer.isSearchOpen ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                        : (searchContainer.isSearchOpen ? ThemeBackend.surface2 : ThemeBackend.surface0)
                     bgOpacity: ThemeBackend.elementOpacity
-                    textColor: searchContainer.isSearchOpen ? ThemeBackend.text : ThemeBackend.subtext0
+                    textColor: searchContainer.isSearchOpen ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
                     action_highlight: searchContainer.isSearchOpen
                     paintCanvas: function(ctx, canvas) {
                         var s = window.s;
@@ -2337,6 +2563,33 @@ Item {
                     }
                 }
 
+                Loader {
+                    id: searchGlowLoader
+                    active: Festive.decorations
+                    visible: searchInput.visible
+                    opacity: searchInput.opacity
+                    readonly property real cu: Math.max(0.5, searchInput.height / 34)
+                    anchors.centerIn: searchInput
+                    width: searchInput.width + 44 * cu
+                    height: searchInput.height + 28 * cu
+                    sourceComponent: Component {
+                        WallpaperControlGlow {
+                            anchors.fill: parent
+                            targetWidth: searchInput.width
+                            targetHeight: searchInput.height
+                            padX: 44 * searchGlowLoader.cu
+                            padY: 28 * searchGlowLoader.cu
+                            tintColor: searchInput.hasFocus
+                                ? Qt.tint(Festive.gold, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.22))
+                                : Festive.green
+                            active: searchInput.hasFocus
+                            running: window.christmasRunning && searchContainer.isSearchOpen
+                            peakAlpha: 0.38
+                            midAlpha: 0.17
+                        }
+                    }
+                }
+
                 Input {
                     id: searchInput
                     anchors.left: searchToggleBtn.right
@@ -2350,11 +2603,11 @@ Item {
                     visible: opacity > 0.01
                     Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                     cornerRadius: ThemeBackend.borderRadius
-                    baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
-                    borderColor: ThemeBackend.text
+                    baseColor: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : ThemeBackend.surface0, ThemeBackend.elementOpacity)
+                    borderColor: Festive.decorations ? (searchInput.hasFocus ? Festive.gold : Qt.alpha(Festive.red, 0.7)) : ThemeBackend.text
                     textColor: ThemeBackend.text
                     subTextColor: ThemeBackend.subtext0
-                    accentColor: ThemeBackend.text
+                    accentColor: Festive.decorations ? Festive.gold : ThemeBackend.text
                     fontFamily: ThemeBackend.fontFamily
                     fontPixelSize: window.s(12)
                     placeholderText: I18n.t("wallpaper.notifications.type_to_search")
@@ -2373,6 +2626,23 @@ Item {
                     }
                 }
 
+                Loader {
+                    id: searchDecorLoader
+                    active: Festive.decorations
+                    visible: searchInput.visible
+                    opacity: searchInput.opacity
+                    anchors.fill: searchInput
+                    sourceComponent: Component {
+                        WallpaperInputChristmasDecor {
+                            anchors.fill: parent
+                            focused: searchInput.hasFocus
+                            hasText: searchInput.text.length > 0
+                            running: window.christmasRunning && searchContainer.isSearchOpen
+                            cornerRadius: searchInput.cornerRadius
+                        }
+                    }
+                }
+
                 CanvasIconButton {
                     glassShadow: 0
                     id: submitBtn
@@ -2385,9 +2655,9 @@ Item {
                     size: window.s(34)
                     cornerRadius: ThemeBackend.borderRadius
                     iconSize: window.s(34)
-                    accentColor: ThemeBackend.surface1
+                    accentColor: Festive.decorations ? Festive.red : ThemeBackend.surface1
                     bgOpacity: ThemeBackend.elementOpacity
-                    textColor: ThemeBackend.text
+                    textColor: Festive.decorations ? Festive.cream : ThemeBackend.text
                     paintCanvas: function(ctx, canvas) {
                         var s = window.s;
                         ctx.lineWidth = s(1.5);
@@ -2409,6 +2679,19 @@ Item {
                             view.forceActiveFocus();
                         }
                     }
+                }
+            }
+        }
+
+        Loader {
+            id: barChristmasOverLoader
+            anchors.fill: parent
+            z: 5
+            active: Festive.decorations
+            sourceComponent: Component {
+                WallpaperBarChristmasOver {
+                    host: window
+                    barRadius: filterBarBackground.radius
                 }
             }
         }
