@@ -52,7 +52,7 @@ export interface PresetSummary {
   likes: number;
   previewUrl: string;
   accent: string[];
-  authorMore?: number;
+  video?: boolean;
 }
 
 export interface PresetDetail extends PresetSummary {
@@ -61,6 +61,8 @@ export interface PresetDetail extends PresetSummary {
   wallpaperSha256: string;
   wallpaperWidth: number;
   wallpaperHeight: number;
+  videoUrl?: string | null;
+  overlayUrl?: string | null;
   shellVersion: string;
   likedByMe: boolean;
   mine: boolean;
@@ -71,7 +73,18 @@ export interface Me {
   avatar: string;
   isAdmin: boolean;
   banned: boolean;
-  quota: {live: number; maxLive: number; today: number; maxPerDay: number};
+  quota: {
+    live: number;
+    maxLive: number;
+    today: number;
+    maxPerDay: number;
+    liveVideo?: number;
+    maxLiveVideo?: number;
+    videosToday?: number;
+    maxVideosPerDay?: number;
+    videoToday?: number;
+    maxVideoPerDay?: number;
+  };
 }
 
 export class ApiError extends Error {
@@ -94,8 +107,8 @@ const ERROR_TEXT: Record<string, string> = {
   account_too_new: 'Your GitHub account must be at least 30 days old to upload presets.',
   quota_live: 'You have reached the limit of published presets. Delete one to upload another.',
   quota_daily: 'You have reached the daily upload limit. Try again tomorrow.',
-  duplicate_own: 'You already published a very similar preset with the same wallpaper or colors.',
-  duplicate_copy: 'A preset with this wallpaper and these colors already exists.',
+  quota_video: 'You have reached the daily limit for video presets. Try again tomorrow or use a smaller video.',
+  duplicate: 'A preset with this wallpaper and these widgets already exists.',
   invalid_preset: 'The preset file is not valid.',
   invalid_image: 'One of the images could not be accepted.',
   too_large: 'The upload is too large.',

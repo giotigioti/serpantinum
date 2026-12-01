@@ -1005,6 +1005,13 @@
           "desc": "Onde o seletor de papéis de parede procura papéis de parede online",
           "ddg": "DuckDuckGo",
           "wallhaven": "Wallhaven"
+        },
+        "picker_style": {
+          "title": "Estilo do seletor",
+          "desc": "Como os papéis de parede são dispostos no seletor de papéis de parede",
+          "classic": "Clássico",
+          "grid": "Grade",
+          "gallery": "Galeria"
         }
       },
       "element_opacity": {
@@ -1369,6 +1376,10 @@
       "background": {
         "title": "Desenhar um fundo atrás dos apps",
         "desc": "Mostrar o painel do dock atrás dos ícones dos apps"
+      },
+      "icons_only": {
+        "title": "Apenas ícones",
+        "desc": "Ocultar a caixa atrás de cada aplicativo e mostrar apenas o seu ícone"
       }
     },
     "lyrics_picker": {
@@ -2158,6 +2169,10 @@
     "usageGraph": {
       "average": "Média",
       "peak": "Pico"
+    },
+    "user": {
+      "lock": "Bloquear",
+      "uptime": "Ativo · {time}"
     }
   },
   "cli": {
@@ -2651,10 +2666,12 @@
     "title": "Novidades",
     "exit": "Sair",
     "notes": {
-      "preset_sharing": "Correções no compartilhamento de presets: agora eles mantêm todas as configurações, estilos da barra e widgets",
-      "preset_scaling": "Os widgets dos presets se adaptam ao tamanho e à proporção da sua tela",
-      "preset_images": "Os widgets de imagem nos presets agora incluem suas imagens",
-      "preset_widgets": "Agora é possível compartilhar widgets de notas, usuário e GitHub em presets"
+      "wallpaper_picker": "Novos estilos do seletor de papéis de parede: grade e galeria",
+      "user_widget": "Nova variante material do widget de usuário com moldura de vidro fosco",
+      "theme_presets": "Predefinições de tema redesenhadas com cartões de pré-visualização e um botão de criar no editor de temas",
+      "community_presets": "Predefinições da comunidade na aba de tema: aplique com um clique, filtre por curtidas e veja tags populares",
+      "preset_display": "As páginas de predefinições mostram para qual tela ela foi feita",
+      "christmas_bars": "Os estilos da barra mudam para variantes de Natal enquanto as decorações de Natal estão ativas"
     }
   }
 }

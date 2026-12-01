@@ -93,8 +93,8 @@ Item {
                                 swaying: root.christmasRunning
                                 baseRotation: I18n.rtl ? 16 : -16
                                 felt: Festive.red
-                                x: I18n.rtl ? parent.width - width * 0.82 : -width * 0.18
-                                y: -height * 0.32
+                                x: I18n.rtl ? parent.width - width * 0.82 - parent.width * 0.12 : -width * 0.18 + parent.width * 0.12
+                                y: -height * 0.45
                             }
                         }
                     }
@@ -202,7 +202,7 @@ Item {
                         textColor: ThemeBackend.text
                         restTextColor: ThemeBackend.subtext0
                         filledTextColor: ThemeBackend.crust
-                        fillDuration: Math.round(550 * modelData.weight)
+                        fillDuration: modelData.cmd === "poweroff" ? 2000 : (modelData.cmd === "sleep" ? 1100 : Math.round(550 * modelData.weight))
                         autoResetTimeout: 450
 
                         onTriggered: exitTimer.restart()

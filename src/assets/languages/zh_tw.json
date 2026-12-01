@@ -1005,6 +1005,13 @@
           "desc": "桌布選擇器線上搜尋桌布的來源",
           "ddg": "DuckDuckGo",
           "wallhaven": "Wallhaven"
+        },
+        "picker_style": {
+          "title": "選擇器樣式",
+          "desc": "桌布選擇器中桌布的排列方式",
+          "classic": "經典",
+          "grid": "網格",
+          "gallery": "藝廊"
         }
       },
       "element_opacity": {
@@ -1369,6 +1376,10 @@
       "background": {
         "title": "在應用程式後繪製背景",
         "desc": "在應用程式圖示後顯示 Dock 面板"
+      },
+      "icons_only": {
+        "title": "僅圖示",
+        "desc": "隱藏每個應用程式背後的方框，只顯示其圖示"
       }
     },
     "lyrics_picker": {
@@ -2158,6 +2169,10 @@
     "usageGraph": {
       "average": "平均",
       "peak": "峰值"
+    },
+    "user": {
+      "lock": "鎖定",
+      "uptime": "已運行 · {time}"
     }
   },
   "cli": {
@@ -2651,10 +2666,12 @@
     "title": "新功能",
     "exit": "退出",
     "notes": {
-      "preset_sharing": "修正預設分享問題：分享的預設現在會保留所有設定、列樣式和小工具",
-      "preset_scaling": "預設小工具會依螢幕大小和比例自動調整",
-      "preset_images": "預設中的圖片小工具現在會附帶圖片",
-      "preset_widgets": "現在可以在預設中分享便條、使用者和 GitHub 小工具"
+      "wallpaper_picker": "新的桌布選擇器樣式：網格和藝廊",
+      "user_widget": "使用者小工具新增帶毛玻璃邊框的 Material 變體",
+      "theme_presets": "重新設計的主題預設，附預覽卡片，主題編輯器新增建立按鈕",
+      "community_presets": "主題分頁中的社群預設：一鍵套用、依喜歡篩選並瀏覽熱門標籤",
+      "preset_display": "預設頁面會顯示該預設是為哪個顯示器製作的",
+      "christmas_bars": "開啟聖誕裝飾時，列樣式會切換為聖誕版本"
     }
   }
 }

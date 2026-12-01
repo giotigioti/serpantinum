@@ -669,6 +669,10 @@
     "usageGraph": {
       "average": "Śr.",
       "peak": "Szczyt"
+    },
+    "user": {
+      "lock": "Zablokuj",
+      "uptime": "Działa · {time}"
     }
   },
   "cli": {
@@ -2017,6 +2021,13 @@
           "desc": "Gdzie wybór tapet szuka tapet w internecie",
           "ddg": "DuckDuckGo",
           "wallhaven": "Wallhaven"
+        },
+        "picker_style": {
+          "title": "Styl wyboru",
+          "desc": "Jak tapety są rozmieszczone w oknie wyboru tapet",
+          "classic": "Klasyczny",
+          "grid": "Siatka",
+          "gallery": "Galeria"
         }
       },
       "element_opacity": {
@@ -2381,6 +2392,10 @@
       "background": {
         "title": "Rysuj tło za aplikacjami",
         "desc": "Pokaż panel docka za ikonami aplikacji"
+      },
+      "icons_only": {
+        "title": "Tylko ikony",
+        "desc": "Ukryj ramkę za każdą aplikacją i pokazuj tylko jej ikonę"
       }
     },
     "lyrics_picker": {
@@ -2651,10 +2666,12 @@
     "title": "Co nowego",
     "exit": "Wyjdź",
     "notes": {
-      "preset_sharing": "Poprawki udostępniania presetów: udostępnione presety zachowują teraz wszystkie ustawienia, style paska i widżety",
-      "preset_scaling": "Widżety presetów dopasowują się do rozmiaru i proporcji Twojego ekranu",
-      "preset_images": "Widżety obrazów w presetach zawierają teraz swoje obrazy",
-      "preset_widgets": "Widżety notatek, użytkownika i GitHub można teraz udostępniać w presetach"
+      "wallpaper_picker": "Nowe style wyboru tapet: siatka i galeria",
+      "user_widget": "Nowy wariant material widżetu użytkownika z ramką z matowego szkła",
+      "theme_presets": "Odświeżone presety motywów z kartami podglądu i przyciskiem tworzenia w edytorze motywów",
+      "community_presets": "Presety społeczności w karcie motywu: zastosuj jednym kliknięciem, filtruj polubione i przeglądaj popularne tagi",
+      "preset_display": "Strony presetów pokazują, dla jakiego ekranu powstał preset",
+      "christmas_bars": "Style paska przełączają się na świąteczne warianty, gdy włączone są świąteczne dekoracje"
     }
   }
 }

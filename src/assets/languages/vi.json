@@ -1005,6 +1005,13 @@
           "desc": "Nơi trình chọn hình nền tìm hình nền trực tuyến",
           "ddg": "DuckDuckGo",
           "wallhaven": "Wallhaven"
+        },
+        "picker_style": {
+          "title": "Kiểu bộ chọn",
+          "desc": "Cách hình nền được sắp xếp trong bộ chọn hình nền",
+          "classic": "Cổ điển",
+          "grid": "Lưới",
+          "gallery": "Thư viện"
         }
       },
       "element_opacity": {
@@ -1369,6 +1376,10 @@
       "background": {
         "title": "Vẽ nền phía sau ứng dụng",
         "desc": "Hiển thị bảng dock phía sau biểu tượng ứng dụng"
+      },
+      "icons_only": {
+        "title": "Chỉ biểu tượng",
+        "desc": "Ẩn khung phía sau mỗi ứng dụng và chỉ hiển thị biểu tượng của nó"
       }
     },
     "lyrics_picker": {
@@ -2158,6 +2169,10 @@
     "usageGraph": {
       "average": "TB",
       "peak": "Đỉnh"
+    },
+    "user": {
+      "lock": "Khóa",
+      "uptime": "Hoạt động · {time}"
     }
   },
   "cli": {
@@ -2651,10 +2666,12 @@
     "title": "Có gì mới",
     "exit": "Thoát",
     "notes": {
-      "preset_sharing": "Sửa lỗi chia sẻ preset: preset được chia sẻ giờ giữ lại toàn bộ cài đặt, kiểu thanh và widget",
-      "preset_scaling": "Widget của preset tự điều chỉnh theo kích thước và tỷ lệ màn hình của bạn",
-      "preset_images": "Widget hình ảnh trong preset giờ đi kèm hình ảnh của chúng",
-      "preset_widgets": "Giờ có thể chia sẻ widget ghi chú, người dùng và GitHub trong preset"
+      "wallpaper_picker": "Kiểu bộ chọn hình nền mới: lưới và thư viện",
+      "user_widget": "Biến thể material mới của widget người dùng với khung kính mờ",
+      "theme_presets": "Preset chủ đề được thiết kế lại với thẻ xem trước và nút tạo trong trình chỉnh sửa chủ đề",
+      "community_presets": "Preset cộng đồng trong tab chủ đề: áp dụng chỉ bằng một cú nhấp, lọc theo mục đã thích và xem thẻ phổ biến",
+      "preset_display": "Trang preset cho biết preset được tạo cho màn hình nào",
+      "christmas_bars": "Kiểu thanh chuyển sang biến thể Giáng sinh khi bật trang trí Giáng sinh"
     }
   }
 }

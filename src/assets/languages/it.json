@@ -1005,6 +1005,13 @@
           "desc": "Dove il selettore di sfondi cerca sfondi online",
           "ddg": "DuckDuckGo",
           "wallhaven": "Wallhaven"
+        },
+        "picker_style": {
+          "title": "Stile del selettore",
+          "desc": "Come sono disposti gli sfondi nel selettore degli sfondi",
+          "classic": "Classico",
+          "grid": "Griglia",
+          "gallery": "Galleria"
         }
       },
       "element_opacity": {
@@ -1369,6 +1376,10 @@
       "background": {
         "title": "Disegna uno sfondo dietro le app",
         "desc": "Mostra il pannello del dock dietro le icone delle app"
+      },
+      "icons_only": {
+        "title": "Solo icone",
+        "desc": "Nascondi il riquadro dietro ogni app e mostra solo la sua icona"
       }
     },
     "lyrics_picker": {
@@ -2158,6 +2169,10 @@
     "usageGraph": {
       "average": "Media",
       "peak": "Picco"
+    },
+    "user": {
+      "lock": "Blocca",
+      "uptime": "Attivo · {time}"
     }
   },
   "cli": {
@@ -2651,10 +2666,12 @@
     "title": "Novità",
     "exit": "Esci",
     "notes": {
-      "preset_sharing": "Correzioni alla condivisione dei preset: ora mantengono tutte le impostazioni, gli stili della barra e i widget",
-      "preset_scaling": "I widget dei preset si adattano alle dimensioni e alle proporzioni del tuo schermo",
-      "preset_images": "I widget immagine nei preset ora includono le loro immagini",
-      "preset_widgets": "Ora puoi condividere nei preset i widget di note, utente e GitHub"
+      "wallpaper_picker": "Nuovi stili del selettore degli sfondi: griglia e galleria",
+      "user_widget": "Nuova variante material del widget utente con cornice in vetro smerigliato",
+      "theme_presets": "Preset dei temi ridisegnati con schede di anteprima e un pulsante crea nell'editor dei temi",
+      "community_presets": "Preset della community nella scheda tema: applica con un clic, filtra per preferiti e sfoglia i tag popolari",
+      "preset_display": "Le pagine dei preset mostrano per quale schermo è stato creato il preset",
+      "christmas_bars": "Gli stili della barra passano alle varianti natalizie mentre le decorazioni natalizie sono attive"
     }
   }
 }

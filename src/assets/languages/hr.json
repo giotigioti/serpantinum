@@ -1021,6 +1021,13 @@
           "desc": "Gdje birač pozadina traži pozadine na internetu",
           "ddg": "DuckDuckGo",
           "wallhaven": "Wallhaven"
+        },
+        "picker_style": {
+          "title": "Stil birača",
+          "desc": "Kako su pozadine raspoređene u biraču pozadina",
+          "classic": "Klasičan",
+          "grid": "Mreža",
+          "gallery": "Galerija"
         }
       },
       "apps": {
@@ -1293,6 +1300,10 @@
       "background": {
         "title": "Prikaži pozadinu iza aplikacija",
         "desc": "Prikaži ploču docka iza ikona aplikacija"
+      },
+      "icons_only": {
+        "title": "Samo ikone",
+        "desc": "Sakrij okvir iza svake aplikacije i prikaži samo njezinu ikonu"
       },
       "transparency": {
         "title": "Prozirnost docka",
@@ -2158,6 +2169,10 @@
     "usageGraph": {
       "average": "Prosj.",
       "peak": "Vrh"
+    },
+    "user": {
+      "lock": "Zaključaj",
+      "uptime": "Radi · {time}"
     }
   },
   "cli": {
@@ -2651,10 +2666,12 @@
     "title": "Što je novo",
     "exit": "Izlaz",
     "notes": {
-      "preset_sharing": "Ispravci dijeljenja predložaka: dijeljeni predlošci sada zadržavaju sve postavke, stilove trake i widgete",
-      "preset_scaling": "Widgeti predložaka prilagođavaju se veličini i omjeru vašeg zaslona",
-      "preset_images": "Widgeti slika u predlošcima sada dolaze sa svojim slikama",
-      "preset_widgets": "Widgeti bilješki, korisnika i GitHuba sada se mogu dijeliti u predlošcima"
+      "wallpaper_picker": "Novi stilovi birača pozadina: mreža i galerija",
+      "user_widget": "Nova material varijanta korisničkog widgeta s okvirom od mutnog stakla",
+      "theme_presets": "Redizajnirani predlošci tema s karticama pregleda i gumbom za izradu u uređivaču tema",
+      "community_presets": "Predlošci zajednice u kartici teme: primjena jednim klikom, filtar po sviđanjima i popularne oznake",
+      "preset_display": "Stranice predložaka prikazuju za koji je zaslon predložak napravljen",
+      "christmas_bars": "Stilovi trake prelaze na božićne varijante dok su božićni ukrasi uključeni"
     }
   }
 }

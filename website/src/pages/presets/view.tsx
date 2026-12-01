@@ -238,6 +238,14 @@ function View(): ReactNode {
               className={styles.previewFrame}
               style={{aspectRatio: String(ratio), width: sideHeight ? sideHeight * ratio : undefined}}>
               <img src={preset.previewUrl} alt={preset.name} />
+              {preset.videoUrl && (
+                <span className={styles.liveBadge}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.5v13l10.5-6.5z" />
+                  </svg>
+                  Live
+                </span>
+              )}
             </div>
 
             <div ref={sideRef} className={styles.side}>
@@ -297,8 +305,13 @@ function View(): ReactNode {
                     {formatCount(preset.likes)}
                   </span>
                 </button>
-                <a className={styles.button} href={preset.wallpaperUrl} download target="_blank" rel="noopener noreferrer">
-                  Download wallpaper
+                <a
+                  className={styles.button}
+                  href={preset.videoUrl ?? preset.wallpaperUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  {preset.videoUrl ? 'Download video wallpaper' : 'Download wallpaper'}
                 </a>
               </div>
 
@@ -327,7 +340,7 @@ function View(): ReactNode {
               )}
 
               <div className={styles.meta}>
-                {preset.wallpaperWidth} x {preset.wallpaperHeight} wallpaper
+                {preset.wallpaperWidth} x {preset.wallpaperHeight} {preset.videoUrl ? 'video wallpaper' : 'wallpaper'}
                 {preset.shellVersion ? ` · Serpantinum ${preset.shellVersion}` : ''}
               </div>
 

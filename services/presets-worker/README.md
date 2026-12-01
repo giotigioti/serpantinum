@@ -27,7 +27,7 @@ In `dev`:
 - `wrangler dev --test-scheduled` exposes `GET /cdn-cgi/handler/scheduled` to run the hourly cron.
 - Nothing contacts GitHub or Cloudflare. The dev script passes throwaway `SESSION_SECRET` and `IP_SALT` with `--var`.
 
-`scripts/e2e-local.sh` applies migrations to a temporary persist dir, starts `wrangler dev` on port 8787 (override with `PORT=`), generates JPEGs with ImageMagick, then exercises auth, upload validation, sanitizing, duplicates, quotas, list/collapse/filters, detail, downloads, likes, cron trending, reports, admin, bans, delete and `/dev-files`. It stops the server it started (by process group of the PID it launched) and removes its temp dir.
+`scripts/e2e-local.sh` applies migrations to a temporary persist dir, starts `wrangler dev` on port 8787 (override with `PORT=`), generates JPEGs with ImageMagick, then exercises auth, upload validation, sanitizing, duplicates, quotas, list/filters, detail, downloads, likes, cron trending, reports, admin, bans, delete and `/dev-files`. It stops the server it started (by process group of the PID it launched) and removes its temp dir.
 
 ## Layout
 
@@ -36,31 +36,31 @@ wrangler.jsonc          bindings, cron, vars, env.dev
 migrations/0001_init.sql
 src/index.ts            router, CORS, scheduled entry
 src/auth.ts             OAuth, dev-login, sessions, /v1/me
-src/presets.ts          list (cache + author collapse), detail, download, like, report, delete, admin
+src/presets.ts          list (cache), detail, download, like, report, delete, admin
 src/upload.ts           multipart validation and publish pipeline
 src/safety.ts           sanitize / sanitizeWidgets (imports src/assets/community/allowlist.json)
 src/jpeg.ts             JPEG magic + SOF marker walk
-src/palette.ts          palette validation, CIE76 delta E, duplicate rules
+src/palette.ts          palette validation and color filters
 src/storage.ts          Storage interface, LocalStorage
 src/github.ts           GitHubStorage (releases, asset upload, Git Data API commit with retry)
 src/state.ts            HMAC-signed OAuth state
-src/quota.ts, collapse.ts, trending.ts, cron.ts, http.ts, errors.ts, util.ts, env.ts
+src/quota.ts, trending.ts, cron.ts, http.ts, errors.ts, util.ts, env.ts
 test/                   unit tests (GitHub calls are mocked)
 scripts/e2e-local.sh
 ```
 
 ## API summary
 
-Base `/v1`, JSON, CORS for `ALLOWED_ORIGINS`. Auth: `Authorization: Bearer <session>`. Errors: `{ "error": "<code>", "message": "..." }` with codes `unauthorized, forbidden, banned, account_too_new, quota_live, quota_daily, duplicate_own, duplicate_copy, invalid_preset, invalid_image, too_large, not_found, rate_limited, github_failed`.
+Base `/v1`, JSON, CORS for `ALLOWED_ORIGINS`. Auth: `Authorization: Bearer <session>`. Errors: `{ "error": "<code>", "message": "..." }` with codes `unauthorized, forbidden, banned, account_too_new, quota_live, quota_daily, duplicate, invalid_preset, invalid_image, too_large, not_found, rate_limited, github_failed`.
 
 | Method and path | Auth | Notes |
 |---|---|---|
-| `GET /presets?sort=trending\|popular\|new&q=&tag=&color=&author=&liked=1&cursor=` | only with `liked=1` | `liked=1` lists the caller's liked presets, uncached and without author collapse. `color` is one of `red, orange, yellow, green, blue, purple, pink, monochrome`, the wallpaper picker groups, matched on `mauve` or `blue`. 24 per page, max 2 per author unless `author` is set (`authorMore` on the 2nd). Cached 60 s. Returns `{ presets, next }` |
+| `GET /presets?sort=trending\|popular\|new&q=&tag=&color=&author=&liked=1&cursor=` | only with `liked=1` | `liked=1` lists the caller's liked presets, uncached. `color` is one of `red, orange, yellow, green, blue, purple, pink, monochrome`, the wallpaper picker groups, matched on `mauve` or `blue`. 24 per page. Cached 60 s. Returns `{ presets, next }` |
 | `GET /presets/:id` | optional | Detail, plus `palette` and `hidden` |
 | `POST /presets/:id/download` | - | 204, deduped per salted IP (/64 for IPv6) per preset per UTC day |
 | `PUT` / `DELETE /presets/:id/like` | yes | `{ likes }` |
 | `POST /presets/:id/report` `{reason}` | yes | 204, hidden at 3 distinct reports, 20 reports per user per day |
-| `POST /presets` (multipart) | yes | `preset, name, description, tags, preview, wallpaper, wallpaperSha256`. Returns 201 with Detail |
+| `POST /presets` (multipart) | yes | `preset, name, description, tags, preview, wallpaper, wallpaperSha256`, and for live wallpapers `video, videoSha256, overlay`. Returns 201 with Detail |
 | `DELETE /presets/:id` | owner/admin | Removes release, tag, git files and rows |
 | `GET /me` | yes | `{ login, avatar, isAdmin, banned, quota }` |
 | `GET /auth/login?return=` | - | Redirect to GitHub (no scopes), HMAC-signed state, no cookies |
@@ -69,9 +69,9 @@ Base `/v1`, JSON, CORS for `ALLOWED_ORIGINS`. Auth: `Authorization: Bearer <sess
 | `GET /auth/dev-login?login=&return=` | - | dev only |
 | `POST /admin/presets/:id/hide\|unhide`, `POST /admin/users/:login/ban\|unban` | admin | |
 
-Uploads are limited to: JPEG preview <= 600 KB and <= 1920x1200, JPEG wallpaper <= 10 MB and <= 3840x3840, `preset` <= 256 KB, 10 live presets and 3 uploads per rolling 24 h per author, GitHub accounts at least 30 days old. The stored `preset.json` is always the re-sanitized version.
+Uploads are limited to: JPEG preview <= 600 KB and <= 1920x1200, JPEG wallpaper <= 10 MB and <= 3840x3840, `preset` <= 256 KB, video <= 50 MB (MP4, MOV, WebM or MKV, checked by header), transparent PNG overlay <= 1.5 MB and no larger than the preview. Image and video presets have separate quotas per author: 100 live image presets and 10 image uploads per rolling 24 h; 25 live video presets, 2 video uploads and 100 MB of video per rolling 24 h (`quota_video`, tracked in `uploads.video_bytes`). `/me` reports `live`/`today`, `liveVideo`/`videosToday`/`videoToday` and their `max*` limits. Uploads also require GitHub accounts at least 30 days old. The stored `preset.json` is always the re-sanitized version.
 
-Cron `0 * * * *`: recompute `trending` (sum of daily downloads weighted by 0.85^age over 30 days, only changed rows are written), purge `download_seen` older than today, purge expired sessions, fill `colors` for presets uploaded before migration 0002, and trim old `downloads_daily` and `uploads` rows.
+Cron `0 * * * *`: recompute `trending` (sum of daily downloads weighted by 0.95^age over 30 days, only changed rows are written), purge `download_seen` older than today, purge expired sessions, fill `colors` for presets uploaded before migration 0002, and trim old `downloads_daily` and `uploads` rows.
 
 ## Deployment checklist
 
@@ -93,7 +93,9 @@ Nothing below has been run. Do it in this order.
 9. **Domain**: the worker is served at `serpantinum-presets.ilyamiro-work.workers.dev`. A custom domain needs the zone on Cloudflare; if `serpantinum.dev` moves there, add it under Settings, Domains & Routes and update `apiBase` in `CommunityPresets.qml`, `presetsApi` in `website/docusaurus.config.ts` and the OAuth callback URL.
 10. **Smoke test**: `curl https://serpantinum-presets.ilyamiro-work.workers.dev/v1/presets` returns `{"presets":[],"next":null}`; `https://serpantinum-presets.ilyamiro-work.workers.dev/v1/auth/dev-login?login=x` returns 404; sign in through the site, upload a preset, check the release `p-<id>` and `presets/<id>/` in the data repo.
 
-GitHub release asset digests (`sha256:...`) are compared with `wallpaperSha256` when GitHub returns them; the upload is rolled back on mismatch.
+GitHub release asset digests (`sha256:...`) are compared with `wallpaperSha256` and `videoSha256` when GitHub returns them; the upload is rolled back on mismatch.
+
+Live wallpapers: `wallpaper.jpg` is always a JPEG (a frame of the video for live presets), so shells without video support still install them as a still. The video is an extra release asset `video.<ext>` and `overlay.png` holds the bar, dock and widget layers the site draws over the playing video. Detail adds `videoUrl`, `videoSha256` and `overlayUrl` (null for image presets), Summary adds `video`. The stored `preset.json` gets `video: { file, url, sha256 }`. In dev mode values over 20 MB are split across KV keys because local KV caps a value at 25 MiB.
 
 ## Free tier estimates
 
