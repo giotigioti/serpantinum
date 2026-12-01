@@ -48,6 +48,8 @@
       "theme_wallpapers": "Duvar kâğıtları",
       "general_main": "Genel",
       "general_presets": "Ön ayarlar",
+      "general_presets_personal": "Kişisel",
+      "general_presets_community": "Topluluk",
       "general_weather": "Hava durumu",
       "notifications_main": "Bildirimler",
       "notifications_styles": "Stiller"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Noel"
+        },
+        "share": {
+          "done": "Hazır ayar dışa aktarıldı",
+          "saved": "{path} konumuna kaydedildi",
+          "failed": "Hazır ayar dışa aktarılamadı",
+          "button": "Paylaş"
+        },
+        "community": {
+          "installed": "Yüklenenler",
+          "installed_empty": "Henüz topluluk hazır ayarı yüklenmedi",
+          "browse_button": "Hazır ayarlara göz at",
+          "by": "yazan {author}",
+          "downloads": "{count} indirme",
+          "installing": "Yükleniyor",
+          "loading": "Yükleniyor",
+          "offline": "Hazır ayar mağazasına ulaşılamıyor. Bağlantınızı kontrol edin",
+          "notfound": "Bu hazır ayar artık mevcut değil",
+          "error": "Hazır ayar mağazası bir hata döndürdü",
+          "verify_failed": "İndirilen dosyalar doğrulamayı geçemedi",
+          "install_failed": "Hazır ayar yüklenemedi",
+          "install": {
+            "title": "Bu hazır ayar yüklensin mi?",
+            "button": "Yükle",
+            "apply": "Yükle ve uygula",
+            "applying": "Ön ayar uygulanıyor"
+          },
+          "from_file": "Bir dosyadan",
+          "file_invalid": "Bu dosya geçerli bir ön ayar değil",
+          "file_toolarge": "Bu ön ayar dosyası çok büyük"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Özel",
           "follows_hint": "Duvar kâğıdını izler",
           "none": "Arka plan seçilmedi"
+        },
+        "intro": {
+          "mode": {
+            "title": "Kilit animasyonu",
+            "random": "Rastgele",
+            "custom": "Özel seçim",
+            "desc_random": "Ekran her kilitlendiğinde rastgele bir animasyon kullan",
+            "desc_custom": "Seçili animasyonlar arasından rastgele seç. Eklemek veya kaldırmak için önizlemelere tıklayın"
+          },
+          "wave": {
+            "name": "Dalga"
+          },
+          "christmas": {
+            "name": "Noel tipisi"
+          },
+          "shatter": {
+            "name": "Parçalanma"
+          },
+          "curl": {
+            "name": "Sayfa kıvrılması"
+          },
+          "burn": {
+            "name": "Kor yanması"
+          },
+          "drop": {
+            "name": "Sıvı damlası"
+          },
+          "flip": {
+            "name": "Karo çevirme"
+          },
+          "glitch": {
+            "name": "Glitch erimesi"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Arka plan bulanıklığı",
+          "desc": "Kilit ekranı arka planının ne kadar bulanıklaştırılacağı"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Vurgu rengi",
+        "desc": "Bu modülün kullanacağı tema rengini seçin"
+      },
       "modules": {
         "vis": "Görselleştirici",
         "actions": "Eylemler",
@@ -809,10 +881,12 @@
           "desc": "Sistem tepsisinin görünümünü seçin",
           "name": {
             "default": "Varsayılan",
-            "christmas": "Noel"
+            "christmas": "Noel",
+            "halloween": "Cadılar Bayramı"
           },
           "default": "Sade tepsi simgeleri",
-          "christmas": "Her uygulama kendine özel bir bayram süsü alır"
+          "christmas": "Her uygulama kendine özel bir bayram süsü alır",
+          "halloween": "Balkabakları, yarasalar, örümcekler ve hayaletler uygulamalarına musallat olur"
         }
       }
     },
@@ -829,7 +903,8 @@
       "colors": {
         "title": "Renk temaları",
         "desc": "Önceden tanımlanmış bir renk paleti ön ayarı seçin veya kendi özel temanızı oluşturun.",
-        "search": "Temalarda ara..."
+        "search": "Temalarda ara...",
+        "create": "Oluştur"
       },
       "wallpaper": {
         "title": "Duvar kâğıdı dizini",
@@ -991,6 +1066,13 @@
         "light": "Açık",
         "dark": "Koyu",
         "fixed": "Seçilen renk teması tarafından belirlenir. Modu değiştirmek için Matugen'i seçin"
+      },
+      "community_banner": {
+        "title": "Topluluk ön ayarlarını deneyin",
+        "desc": "Başkalarının hazırladığı temaları bulun ve tek tıkla yükleyin",
+        "open": "Ayarlarda aç",
+        "website": "Web sitesini ziyaret et",
+        "new": "Yeni"
       }
     },
     "file_picker": {
@@ -1861,9 +1943,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Duvar kâğıdı indiriliyor...",
+      "download_failed": "İndirme başarısız",
       "type_to_search": "Aramak için bir şeyler yazın...",
       "search_paused": "Arama duraklatıldı",
       "searching_ddg": "Duvar kâğıtları aranıyor...",
+      "search_rate_limited": "Arama sınırına ulaşıldı, birazdan tekrar deneyin",
+      "search_failed": "Arama başarısız",
       "generating_thumbnails": "Küçük resimler oluşturuluyor...",
       "no_wallpapers_found": "Duvar kâğıdı bulunamadı",
       "videos": "Videolar",
@@ -2167,6 +2252,7 @@
       "cmd_status": "Arka plan hizmetinin çalışma durumunu kontrol et",
       "options": "Seçenekler:",
       "opt_verbose": "Ayrıntılı çıktı günlüğünü etkinleştir",
+      "opt_vulkan": "Kabuğu OpenGL yerine Vulkan ile işle",
       "opt_version": "Sürüm bilgilerini göster ve çık",
       "opt_help": "Bu yardım mesajını göster ve çık",
       "stopped": "Serpantinum arka plan programı durduruldu.",
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "Yenilikler",
-    "exit": "Çık"
+    "exit": "Çık",
+    "notes": {
+      "preset_sharing": "Ön ayar paylaşımı düzeltmeleri: paylaşılan ön ayarlar artık tüm ayarlarını, çubuk stillerini ve widget'larını koruyor",
+      "preset_scaling": "Ön ayar widget'ları ekranınızın boyutuna ve en boy oranına uyum sağlar",
+      "preset_images": "Ön ayarlardaki görsel widget'ları artık görselleriyle birlikte gelir",
+      "preset_widgets": "Not, kullanıcı ve GitHub widget'ları artık ön ayarlarda paylaşılabilir"
+    }
   }
 }

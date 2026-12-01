@@ -5,6 +5,7 @@ import "../"
 import "../../"
 import "../../reusables"
 import "../wallpaper"
+import "../../bar"
 import "ThemePresetCache.js" as PresetCache
 
 GuideTab {
@@ -27,6 +28,19 @@ GuideTab {
         id: themeCfg
         section: "theme"
         defaults: themeTabRoot.defaultThemeSettings
+    }
+
+    ConfigSection {
+        id: barCfg
+        section: "bar"
+    }
+
+    property var christmasBarRestore: ({})
+
+    JsonStateFile {
+        id: christmasBarState
+        path: Caching.stateDir + "/christmas_bar_restore.json"
+        onLoaded: (json) => themeTabRoot.christmasBarRestore = JSON.parse(json) || {}
     }
 
     readonly property var themeSettings: themeCfg.values
@@ -214,6 +228,11 @@ GuideTab {
 
     function getCardBase(m) { return m.isMatugen ? themeTabRoot.prevMatugenBase : (m.colors && m.colors.base ? m.colors.base : ThemeBackend.base); }
     function getCardText(m) { return m.isMatugen ? themeTabRoot.prevMatugenText : (m.colors && m.colors.text ? m.colors.text : ThemeBackend.text); }
+    function getCardSurface(m) { return m.isMatugen ? ((themeTabRoot.matugenColors && themeTabRoot.matugenColors.surface0) ? themeTabRoot.matugenColors.surface0 : ThemeBackend.surface0) : (m.colors && m.colors.surface0 ? m.colors.surface0 : ThemeBackend.surface0); }
+    function getCardColor(m, key) {
+        let src = m.isMatugen ? themeTabRoot.matugenColors : m.colors;
+        return (src && src[key]) ? src[key] : ThemeBackend[key];
+    }
     function getCardDots(m) {
         if (m.isMatugen) return [themeTabRoot.prevMatugenBase, themeTabRoot.prevMatugenBlue, themeTabRoot.prevMatugenMauve, themeTabRoot.prevMatugenPeach, themeTabRoot.prevMatugenGreen, themeTabRoot.prevMatugenRed];
         if (m.colors) return [m.colors.text || ThemeBackend.text, m.colors.blue || ThemeBackend.blue, m.colors.mauve || ThemeBackend.mauve, m.colors.peach || ThemeBackend.peach, m.colors.green || ThemeBackend.green, m.colors.red || ThemeBackend.red];
@@ -350,6 +369,40 @@ GuideTab {
 
     function updateChristmasDecorationsSetting(val) {
         themeCfg.set("christmasDecorations", val);
+        if (val) applyChristmasBarFaces();
+        else restoreChristmasBarFaces();
+    }
+
+    function applyChristmasBarFaces() {
+        let restore = {};
+        let patch = {};
+        let ids = BarModuleRegistry.moduleIds();
+        for (let i = 0; i < ids.length; i++) {
+            let t = BarModuleRegistry.types[ids[i]];
+            let target = ids[i] === "workspaces" ? "christmas-2" : "christmas";
+            if (!t.styleKey || !t.variants || !t.variants[target]) continue;
+            let current = BarModuleRegistry.getModuleVariant(ids[i]);
+            if (String(current).indexOf("christmas") === 0) continue;
+            restore[t.styleKey] = { before: current, applied: target };
+            patch[t.styleKey] = target;
+        }
+        themeTabRoot.christmasBarRestore = restore;
+        christmasBarState.save(restore);
+        barCfg.setMany(patch);
+    }
+
+    function restoreChristmasBarFaces() {
+        let restore = themeTabRoot.christmasBarRestore || {};
+        let bar = (Config.rawSettings && Config.rawSettings.bar) || {};
+        let patch = {};
+        let keys = Object.keys(restore);
+        for (let i = 0; i < keys.length; i++) {
+            let entry = restore[keys[i]];
+            if (entry && bar[keys[i]] === entry.applied) patch[keys[i]] = entry.before;
+        }
+        themeTabRoot.christmasBarRestore = {};
+        christmasBarState.save({});
+        barCfg.setMany(patch);
     }
 
     function updateModeSetting(mode) {

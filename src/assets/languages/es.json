@@ -48,6 +48,8 @@
       "theme_wallpapers": "Fondos de pantalla",
       "general_main": "General",
       "general_presets": "Preajustes",
+      "general_presets_personal": "Personales",
+      "general_presets_community": "Comunidad",
       "general_weather": "Clima",
       "notifications_main": "Notificaciones",
       "notifications_styles": "Estilos"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Navidad"
+        },
+        "share": {
+          "done": "Preajuste exportado",
+          "saved": "Guardado en {path}",
+          "failed": "No se pudo exportar el preajuste",
+          "button": "Compartir"
+        },
+        "community": {
+          "installed": "Instalados",
+          "installed_empty": "Aún no hay preajustes de la comunidad instalados",
+          "browse_button": "Explorar ajustes preestablecidos",
+          "by": "por {author}",
+          "downloads": "{count} descargas",
+          "installing": "Instalando",
+          "loading": "Cargando",
+          "offline": "No se puede conectar con la tienda de preajustes. Comprueba tu conexión",
+          "notfound": "Este preajuste ya no existe",
+          "error": "La tienda de preajustes devolvió un error",
+          "verify_failed": "Los archivos descargados no superaron la verificación",
+          "install_failed": "No se pudo instalar el preajuste",
+          "install": {
+            "title": "¿Instalar este preajuste?",
+            "button": "Instalar",
+            "apply": "Instalar y aplicar",
+            "applying": "Aplicando preajuste"
+          },
+          "from_file": "Desde un archivo",
+          "file_invalid": "Este archivo no es un preajuste válido",
+          "file_toolarge": "Este archivo de preajuste es demasiado grande"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Personalizado",
           "follows_hint": "Sigue el fondo de pantalla",
           "none": "Ningún fondo seleccionado"
+        },
+        "intro": {
+          "mode": {
+            "title": "Animación de bloqueo",
+            "random": "Aleatoria",
+            "custom": "Selección propia",
+            "desc_random": "Usar una animación aleatoria cada vez que se bloquea la pantalla",
+            "desc_custom": "Elegir al azar entre las animaciones seleccionadas. Haz clic en las vistas previas para añadirlas o quitarlas"
+          },
+          "wave": {
+            "name": "Ola"
+          },
+          "christmas": {
+            "name": "Ventisca navideña"
+          },
+          "shatter": {
+            "name": "Fragmentación"
+          },
+          "curl": {
+            "name": "Pliegue de página"
+          },
+          "burn": {
+            "name": "Quemado en brasas"
+          },
+          "drop": {
+            "name": "Gota líquida"
+          },
+          "flip": {
+            "name": "Giro de mosaicos"
+          },
+          "glitch": {
+            "name": "Fusión glitch"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Desenfoque del fondo",
+          "desc": "Cuánto se desenfoca el fondo de la pantalla de bloqueo"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Color de acento",
+        "desc": "Elige qué color del tema usa este módulo"
+      },
       "modules": {
         "vis": "Visualizador",
         "actions": "Acciones",
@@ -809,10 +881,12 @@
           "desc": "Elige la apariencia de la bandeja del sistema",
           "name": {
             "default": "Predeterminado",
-            "christmas": "Navidad"
+            "christmas": "Navidad",
+            "halloween": "Halloween"
           },
           "default": "Iconos de bandeja simples",
-          "christmas": "Cada aplicación recibe su propia decoración festiva"
+          "christmas": "Cada aplicación recibe su propia decoración festiva",
+          "halloween": "Calabazas, murciélagos, arañas y fantasmas acechan tus aplicaciones"
         }
       }
     },
@@ -829,7 +903,8 @@
       "colors": {
         "title": "Temas de color",
         "desc": "Selecciona un preajuste de paleta de colores o crea tu propio tema personalizado.",
-        "search": "Buscar temas..."
+        "search": "Buscar temas...",
+        "create": "Crear"
       },
       "wallpaper": {
         "title": "Directorio de fondos de pantalla",
@@ -991,6 +1066,13 @@
         "light": "Claro",
         "dark": "Oscuro",
         "fixed": "Fijado por el tema de color seleccionado. Elige Matugen para cambiar de modo"
+      },
+      "community_banner": {
+        "title": "Prueba los ajustes de la comunidad",
+        "desc": "Encuentra temas creados por otras personas e instálalos con un clic",
+        "open": "Abrir en ajustes",
+        "website": "Visitar el sitio web",
+        "new": "Nuevo"
       }
     },
     "file_picker": {
@@ -1862,9 +1944,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Descargando fondo de pantalla...",
+      "download_failed": "Error en la descarga",
       "type_to_search": "Escribe algo para buscar...",
       "search_paused": "Búsqueda pausada",
       "searching_ddg": "Buscando fondos de pantalla...",
+      "search_rate_limited": "Límite de búsqueda alcanzado, inténtalo pronto",
+      "search_failed": "Error en la búsqueda",
       "generating_thumbnails": "Generando miniaturas...",
       "no_wallpapers_found": "No se encontraron fondos de pantalla",
       "videos": "Videos",
@@ -2168,6 +2253,7 @@
       "cmd_status": "Comprobar el estado del servicio demonio",
       "options": "Opciones:",
       "opt_verbose": "Habilitar registro detallado (verbose)",
+      "opt_vulkan": "Renderizar el shell con Vulkan en lugar de OpenGL",
       "opt_version": "Mostrar información de versión y salir",
       "opt_help": "Mostrar este mensaje de ayuda y salir",
       "stopped": "Demonio de serpantinum detenido.",
@@ -2564,6 +2650,12 @@
   },
   "whatsnew": {
     "title": "Novedades",
-    "exit": "Salir"
+    "exit": "Salir",
+    "notes": {
+      "preset_sharing": "Correcciones al compartir presets: ahora conservan todos sus ajustes, estilos de barra y widgets",
+      "preset_scaling": "Los widgets de los presets se adaptan al tamaño y la proporción de tu pantalla",
+      "preset_images": "Los widgets de imagen de los presets ahora incluyen sus imágenes",
+      "preset_widgets": "Ahora se pueden compartir widgets de notas, usuario y GitHub en presets"
+    }
   }
 }

@@ -454,9 +454,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Pobieranie tapety...",
+      "download_failed": "Pobieranie nie powiodło się",
       "type_to_search": "Wpisz coś, aby wyszukać...",
       "search_paused": "Wyszukiwanie wstrzymane",
       "searching_ddg": "Wyszukiwanie tapet...",
+      "search_rate_limited": "Przekroczono limit wyszukiwania, spróbuj ponownie wkrótce",
+      "search_failed": "Wyszukiwanie nie powiodło się",
       "generating_thumbnails": "Generowanie miniatur...",
       "no_wallpapers_found": "Nie znaleziono tapet",
       "videos": "Wideo",
@@ -760,6 +763,7 @@
       "cmd_status": "Sprawdź stan działania usługi demona",
       "options": "Opcje:",
       "opt_verbose": "Włącz szczegółowe rejestrowanie zdarzeń",
+      "opt_vulkan": "Renderuj powłokę za pomocą Vulkan zamiast OpenGL",
       "opt_version": "Wyświetl informacje o wersji i zakończ",
       "opt_help": "Wyświetl ten komunikat pomocy i zakończ",
       "stopped": "Demon Serpantinum został zatrzymany.",
@@ -1056,6 +1060,8 @@
       "theme_wallpapers": "Tapety",
       "general_main": "Ogólne",
       "general_presets": "Presety",
+      "general_presets_personal": "Osobiste",
+      "general_presets_community": "Społeczność",
       "general_weather": "Pogoda",
       "notifications_main": "Powiadomienia",
       "notifications_styles": "Style"
@@ -1350,6 +1356,35 @@
         },
         "system": {
           "christmas": "Boże Narodzenie"
+        },
+        "share": {
+          "done": "Preset wyeksportowany",
+          "saved": "Zapisano w {path}",
+          "failed": "Nie udało się wyeksportować presetu",
+          "button": "Udostępnij"
+        },
+        "community": {
+          "installed": "Zainstalowane",
+          "installed_empty": "Nie zainstalowano jeszcze presetów społeczności",
+          "browse_button": "Przeglądaj presety",
+          "by": "autor: {author}",
+          "downloads": "Pobrań: {count}",
+          "installing": "Instalowanie",
+          "loading": "Ładowanie",
+          "offline": "Nie można połączyć się ze sklepem presetów. Sprawdź połączenie",
+          "notfound": "Ten preset już nie istnieje",
+          "error": "Sklep presetów zwrócił błąd",
+          "verify_failed": "Pobrane pliki nie przeszły weryfikacji",
+          "install_failed": "Nie udało się zainstalować presetu",
+          "install": {
+            "title": "Zainstalować ten preset?",
+            "button": "Zainstaluj",
+            "apply": "Zainstaluj i zastosuj",
+            "applying": "Stosowanie presetu"
+          },
+          "from_file": "Z pliku",
+          "file_invalid": "Ten plik nie jest prawidłowym presetem",
+          "file_toolarge": "Ten plik presetu jest za duży"
         }
       }
     },
@@ -1431,10 +1466,51 @@
           "custom": "Własne",
           "follows_hint": "Podąża za tapetą",
           "none": "Nie wybrano tła"
+        },
+        "intro": {
+          "mode": {
+            "title": "Animacja blokady",
+            "random": "Losowe",
+            "custom": "Własny zestaw",
+            "desc_random": "Używaj losowej animacji przy każdej blokadzie ekranu",
+            "desc_custom": "Wybieraj losowo spośród zaznaczonych animacji. Klikaj podglądy, aby je dodać lub usunąć"
+          },
+          "wave": {
+            "name": "Fala"
+          },
+          "christmas": {
+            "name": "Świąteczna zamieć"
+          },
+          "shatter": {
+            "name": "Rozbicie"
+          },
+          "curl": {
+            "name": "Zagięcie strony"
+          },
+          "burn": {
+            "name": "Żarzące spalanie"
+          },
+          "drop": {
+            "name": "Kropla cieczy"
+          },
+          "flip": {
+            "name": "Obrót kafelków"
+          },
+          "glitch": {
+            "name": "Roztopienie glitch"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Rozmycie tła",
+          "desc": "Jak mocno rozmyte jest tło ekranu blokady"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Kolor akcentu",
+        "desc": "Wybierz, którego koloru motywu używa ten moduł"
+      },
       "modules": {
         "vis": "Wizualizator",
         "actions": "Akcje",
@@ -1817,10 +1893,12 @@
           "desc": "Wybierz wygląd zasobnika systemowego",
           "name": {
             "default": "Domyślny",
-            "christmas": "Święta"
+            "christmas": "Święta",
+            "halloween": "Halloween"
           },
           "default": "Zwykłe ikony zasobnika",
-          "christmas": "Każda aplikacja dostaje własną świąteczną ozdobę"
+          "christmas": "Każda aplikacja dostaje własną świąteczną ozdobę",
+          "halloween": "Dynie, nietoperze, pająki i duchy nawiedzają twoje aplikacje"
         }
       }
     },
@@ -1837,7 +1915,8 @@
       "colors": {
         "title": "Motywy kolorystyczne",
         "desc": "Wybierz predefiniowaną paletę barw lub utwórz własny motyw.",
-        "search": "Szukaj motywów..."
+        "search": "Szukaj motywów...",
+        "create": "Utwórz"
       },
       "wallpaper": {
         "title": "Katalog tapet",
@@ -1999,6 +2078,13 @@
         "light": "Jasny",
         "dark": "Ciemny",
         "fixed": "Narzucony przez wybrany motyw kolorów. Wybierz Matugen, aby zmienić tryb"
+      },
+      "community_banner": {
+        "title": "Wypróbuj presety społeczności",
+        "desc": "Znajdź motywy stworzone przez innych i zainstaluj je jednym kliknięciem",
+        "open": "Otwórz w ustawieniach",
+        "website": "Odwiedź stronę",
+        "new": "Nowość"
       }
     },
     "file_picker": {
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "Co nowego",
-    "exit": "Wyjdź"
+    "exit": "Wyjdź",
+    "notes": {
+      "preset_sharing": "Poprawki udostępniania presetów: udostępnione presety zachowują teraz wszystkie ustawienia, style paska i widżety",
+      "preset_scaling": "Widżety presetów dopasowują się do rozmiaru i proporcji Twojego ekranu",
+      "preset_images": "Widżety obrazów w presetach zawierają teraz swoje obrazy",
+      "preset_widgets": "Widżety notatek, użytkownika i GitHub można teraz udostępniać w presetach"
+    }
   }
 }

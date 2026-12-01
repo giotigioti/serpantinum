@@ -48,6 +48,8 @@
       "theme_wallpapers": "Papéis de parede",
       "general_main": "Geral",
       "general_presets": "Predefinições",
+      "general_presets_personal": "Pessoais",
+      "general_presets_community": "Comunidade",
       "general_weather": "Clima",
       "notifications_main": "Notificações",
       "notifications_styles": "Estilos"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Natal"
+        },
+        "share": {
+          "done": "Predefinição exportada",
+          "saved": "Guardado em {path}",
+          "failed": "Não foi possível exportar a predefinição",
+          "button": "Compartilhar"
+        },
+        "community": {
+          "installed": "Instaladas",
+          "installed_empty": "Ainda não há predefinições da comunidade instaladas",
+          "browse_button": "Explorar predefinições",
+          "by": "por {author}",
+          "downloads": "{count} transferências",
+          "installing": "A instalar",
+          "loading": "A carregar",
+          "offline": "Não foi possível ligar à loja de predefinições. Verifique a sua ligação",
+          "notfound": "Esta predefinição já não existe",
+          "error": "A loja de predefinições devolveu um erro",
+          "verify_failed": "Os ficheiros transferidos falharam na verificação",
+          "install_failed": "Não foi possível instalar a predefinição",
+          "install": {
+            "title": "Instalar esta predefinição?",
+            "button": "Instalar",
+            "apply": "Instalar e aplicar",
+            "applying": "Aplicando predefinição"
+          },
+          "from_file": "De um arquivo",
+          "file_invalid": "Este arquivo não é uma predefinição válida",
+          "file_toolarge": "Este arquivo de predefinição é grande demais"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Personalizado",
           "follows_hint": "Segue o papel de parede",
           "none": "Nenhum plano de fundo selecionado"
+        },
+        "intro": {
+          "mode": {
+            "title": "Animação de bloqueio",
+            "random": "Aleatória",
+            "custom": "Seleção própria",
+            "desc_random": "Usar uma animação aleatória sempre que a tela for bloqueada",
+            "desc_custom": "Escolher aleatoriamente entre as animações selecionadas. Clique nas prévias para adicioná-las ou removê-las"
+          },
+          "wave": {
+            "name": "Onda"
+          },
+          "christmas": {
+            "name": "Nevasca de Natal"
+          },
+          "shatter": {
+            "name": "Estilhaçar"
+          },
+          "curl": {
+            "name": "Dobrar página"
+          },
+          "burn": {
+            "name": "Queima de brasa"
+          },
+          "drop": {
+            "name": "Gota líquida"
+          },
+          "flip": {
+            "name": "Giro de blocos"
+          },
+          "glitch": {
+            "name": "Derretimento glitch"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Desfoque do fundo",
+          "desc": "Quão forte é o desfoque do fundo do ecrã de bloqueio"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Cor de destaque",
+        "desc": "Escolha qual cor do tema este módulo usa"
+      },
       "modules": {
         "vis": "Visualizador",
         "actions": "Ações",
@@ -809,10 +881,12 @@
           "desc": "Escolha a aparência da bandeja do sistema",
           "name": {
             "default": "Padrão",
-            "christmas": "Natal"
+            "christmas": "Natal",
+            "halloween": "Halloween"
           },
           "default": "Ícones simples da bandeja",
-          "christmas": "Cada aplicativo ganha sua própria decoração festiva"
+          "christmas": "Cada aplicativo ganha sua própria decoração festiva",
+          "halloween": "Abóboras, morcegos, aranhas e fantasmas assombram seus aplicativos"
         }
       }
     },
@@ -829,7 +903,8 @@
       "colors": {
         "title": "Temas de cor",
         "desc": "Selecione um preset de paleta ou crie seu tema personalizado.",
-        "search": "Pesquisar temas..."
+        "search": "Pesquisar temas...",
+        "create": "Criar"
       },
       "wallpaper": {
         "title": "Pasta de papéis de parede",
@@ -991,6 +1066,13 @@
         "light": "Claro",
         "dark": "Escuro",
         "fixed": "Definido pelo tema de cores selecionado. Escolha Matugen para alternar o modo"
+      },
+      "community_banner": {
+        "title": "Experimente as predefinições da comunidade",
+        "desc": "Encontre temas criados por outras pessoas e instale-os com um clique",
+        "open": "Abrir nas configurações",
+        "website": "Visitar o site",
+        "new": "Novo"
       }
     },
     "file_picker": {
@@ -1861,9 +1943,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Baixando papel de parede...",
+      "download_failed": "Falha no download",
       "type_to_search": "Digite algo para pesquisar...",
       "search_paused": "Pesquisa pausada",
       "searching_ddg": "Pesquisando papéis de parede...",
+      "search_rate_limited": "Limite de pesquisa atingido, tente novamente em breve",
+      "search_failed": "Falha na pesquisa",
       "generating_thumbnails": "Gerando miniaturas...",
       "no_wallpapers_found": "Nenhum papel de parede encontrado",
       "videos": "Vídeos",
@@ -2167,6 +2252,7 @@
       "cmd_status": "Verifica o status de execução do serviço do daemon",
       "options": "Opções:",
       "opt_verbose": "Ativa registro detalhado",
+      "opt_vulkan": "Renderiza o shell com Vulkan em vez de OpenGL",
       "opt_version": "Mostra informações de versão e sai",
       "opt_help": "Mostra esta mensagem de ajuda e sai",
       "stopped": "Daemon do serpantinum parado.",
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "Novidades",
-    "exit": "Sair"
+    "exit": "Sair",
+    "notes": {
+      "preset_sharing": "Correções no compartilhamento de presets: agora eles mantêm todas as configurações, estilos da barra e widgets",
+      "preset_scaling": "Os widgets dos presets se adaptam ao tamanho e à proporção da sua tela",
+      "preset_images": "Os widgets de imagem nos presets agora incluem suas imagens",
+      "preset_widgets": "Agora é possível compartilhar widgets de notas, usuário e GitHub em presets"
+    }
   }
 }

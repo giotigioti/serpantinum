@@ -48,6 +48,8 @@
       "theme_wallpapers": "Sfondi",
       "general_main": "Generale",
       "general_presets": "Preimpostazioni",
+      "general_presets_personal": "Personali",
+      "general_presets_community": "Community",
       "general_weather": "Meteo",
       "notifications_main": "Notifiche",
       "notifications_styles": "Stili"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Natale"
+        },
+        "share": {
+          "done": "Preset esportato",
+          "saved": "Salvato in {path}",
+          "failed": "Impossibile esportare il preset",
+          "button": "Condividi"
+        },
+        "community": {
+          "installed": "Installati",
+          "installed_empty": "Nessun preset della community installato",
+          "browse_button": "Sfoglia i preset",
+          "by": "di {author}",
+          "downloads": "{count} download",
+          "installing": "Installazione",
+          "loading": "Caricamento",
+          "offline": "Impossibile raggiungere lo store dei preset. Controlla la connessione",
+          "notfound": "Questo preset non esiste più",
+          "error": "Lo store dei preset ha restituito un errore",
+          "verify_failed": "I file scaricati non hanno superato la verifica",
+          "install_failed": "Impossibile installare il preset",
+          "install": {
+            "title": "Installare questo preset?",
+            "button": "Installa",
+            "apply": "Installa e applica",
+            "applying": "Applicazione del preset"
+          },
+          "from_file": "Da un file",
+          "file_invalid": "Questo file non è un preset valido",
+          "file_toolarge": "Questo file preset è troppo grande"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Personalizzato",
           "follows_hint": "Segue lo sfondo",
           "none": "Nessuno sfondo selezionato"
+        },
+        "intro": {
+          "mode": {
+            "title": "Animazione di blocco",
+            "random": "Casuale",
+            "custom": "Selezione personalizzata",
+            "desc_random": "Usa un'animazione casuale ogni volta che lo schermo si blocca",
+            "desc_custom": "Scegli a caso tra le animazioni selezionate. Fai clic sulle anteprime per aggiungerle o rimuoverle"
+          },
+          "wave": {
+            "name": "Onda"
+          },
+          "christmas": {
+            "name": "Bufera di Natale"
+          },
+          "shatter": {
+            "name": "Frantumazione"
+          },
+          "curl": {
+            "name": "Pagina piegata"
+          },
+          "burn": {
+            "name": "Brace ardente"
+          },
+          "drop": {
+            "name": "Goccia liquida"
+          },
+          "flip": {
+            "name": "Ribaltamento tessere"
+          },
+          "glitch": {
+            "name": "Fusione glitch"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Sfocatura dello sfondo",
+          "desc": "Quanto viene sfocato lo sfondo della schermata di blocco"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Colore di accento",
+        "desc": "Scegli quale colore del tema usa questo modulo"
+      },
       "modules": {
         "vis": "Visualizzatore",
         "actions": "Azioni",
@@ -809,10 +881,12 @@
           "desc": "Scegli l'aspetto della tray di sistema",
           "name": {
             "default": "Predefinito",
-            "christmas": "Natale"
+            "christmas": "Natale",
+            "halloween": "Halloween"
           },
           "default": "Icone della tray semplici",
-          "christmas": "Ogni app riceve la propria decorazione festiva"
+          "christmas": "Ogni app riceve la propria decorazione festiva",
+          "halloween": "Zucche, pipistrelli, ragni e fantasmi infestano le tue app"
         }
       }
     },
@@ -829,7 +903,8 @@
       "colors": {
         "title": "Palette colori",
         "desc": "Scegli una combinazione di colori predefinita o crea un tema personalizzato.",
-        "search": "Cerca palette..."
+        "search": "Cerca palette...",
+        "create": "Crea"
       },
       "wallpaper": {
         "title": "Cartella sfondi",
@@ -991,6 +1066,13 @@
         "light": "Chiaro",
         "dark": "Scuro",
         "fixed": "Fissata dal tema di colori selezionato. Scegli Matugen per cambiare modalità"
+      },
+      "community_banner": {
+        "title": "Prova i preset della community",
+        "desc": "Trova temi creati da altre persone e installali con un clic",
+        "open": "Apri nelle impostazioni",
+        "website": "Visita il sito web",
+        "new": "Novità"
       }
     },
     "file_picker": {
@@ -1861,9 +1943,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Scaricamento Sfondi...",
+      "download_failed": "Download non riuscito",
       "type_to_search": "Scrivi qualcosa da cercare...",
       "search_paused": "Ricerca messa in pausa",
       "searching_ddg": "Ricerca sfondi...",
+      "search_rate_limited": "Limite di ricerca raggiunto, riprova tra poco",
+      "search_failed": "Ricerca non riuscita",
       "generating_thumbnails": "Generazione miniature...",
       "no_wallpapers_found": "Nessuno sfondo trovato",
       "videos": "Video",
@@ -2167,6 +2252,7 @@
       "cmd_status": "Verifica lo stato di esecuzione del servizio demone",
       "options": "Opzioni:",
       "opt_verbose": "Attiva la registrazione dettagliata dell'output",
+      "opt_vulkan": "Esegue il rendering della shell con Vulkan invece di OpenGL",
       "opt_version": "Mostra le informazioni sulla versione ed esce",
       "opt_help": "Mostra questo messaggio di aiuto ed esce",
       "stopped": "Demone Serpantinum arrestato.",
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "Novità",
-    "exit": "Esci"
+    "exit": "Esci",
+    "notes": {
+      "preset_sharing": "Correzioni alla condivisione dei preset: ora mantengono tutte le impostazioni, gli stili della barra e i widget",
+      "preset_scaling": "I widget dei preset si adattano alle dimensioni e alle proporzioni del tuo schermo",
+      "preset_images": "I widget immagine nei preset ora includono le loro immagini",
+      "preset_widgets": "Ora puoi condividere nei preset i widget di note, utente e GitHub"
+    }
   }
 }

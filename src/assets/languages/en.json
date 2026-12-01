@@ -48,6 +48,8 @@
       "theme_wallpapers": "Wallpapers",
       "general_main": "General",
       "general_presets": "Presets",
+      "general_presets_personal": "Personal",
+      "general_presets_community": "Community",
       "general_weather": "Weather",
       "notifications_main": "Notifications",
       "notifications_styles": "Styles"
@@ -356,6 +358,35 @@
         },
         "system": {
           "christmas": "Christmas"
+        },
+        "share": {
+          "done": "Preset exported",
+          "saved": "Saved to {path}",
+          "failed": "Could not export preset",
+          "button": "Share"
+        },
+        "community": {
+          "installed": "Installed",
+          "installed_empty": "No community presets installed yet",
+          "browse_button": "Browse presets",
+          "by": "by {author}",
+          "downloads": "{count} downloads",
+          "installing": "Installing",
+          "loading": "Loading",
+          "offline": "Can't reach the preset store. Check your connection",
+          "notfound": "This preset no longer exists",
+          "error": "The preset store returned an error",
+          "verify_failed": "The downloaded files failed verification",
+          "install_failed": "Could not install the preset",
+          "install": {
+            "title": "Install this preset?",
+            "button": "Install",
+            "apply": "Install and apply",
+            "applying": "Applying preset"
+          },
+          "from_file": "From a file",
+          "file_invalid": "This file is not a valid preset",
+          "file_toolarge": "This preset file is too large"
         }
       }
     },
@@ -437,10 +468,51 @@
           "custom": "Custom",
           "follows_hint": "Follows wallpaper",
           "none": "No background selected"
+        },
+        "intro": {
+          "mode": {
+            "title": "Lock animation",
+            "random": "Random",
+            "custom": "Custom set",
+            "desc_random": "Use a random animation every time the screen locks",
+            "desc_custom": "Pick randomly from the selected animations. Click previews to add or remove them"
+          },
+          "wave": {
+            "name": "Wave"
+          },
+          "christmas": {
+            "name": "Christmas blizzard"
+          },
+          "shatter": {
+            "name": "Shatter"
+          },
+          "curl": {
+            "name": "Page curl"
+          },
+          "burn": {
+            "name": "Ember burn"
+          },
+          "drop": {
+            "name": "Liquid drop"
+          },
+          "flip": {
+            "name": "Tile flip"
+          },
+          "glitch": {
+            "name": "Glitch melt"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Background blur",
+          "desc": "How strongly the lock screen background is blurred"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Accent color",
+        "desc": "Choose which theme color this module uses"
+      },
       "modules": {
         "vis": "Visualizer",
         "actions": "Actions",
@@ -823,10 +895,12 @@
           "desc": "Choose the visual appearance of the system tray",
           "name": {
             "default": "Default",
-            "christmas": "Christmas"
+            "christmas": "Christmas",
+            "halloween": "Halloween"
           },
           "default": "Plain tray icons",
-          "christmas": "Each app gets its own festive decoration"
+          "christmas": "Each app gets its own festive decoration",
+          "halloween": "Pumpkins, bats, spiders and ghosts haunt your apps"
         }
       }
     },
@@ -859,7 +933,8 @@
       "colors": {
         "title": "Color themes",
         "desc": "Select a predefined color palette preset or create your own custom theme.",
-        "search": "Search themes..."
+        "search": "Search themes...",
+        "create": "Create"
       },
       "wallpaper": {
         "title": "Wallpaper directory",
@@ -1005,6 +1080,13 @@
         "light": "Light",
         "dark": "Dark",
         "fixed": "Fixed by the selected color theme. Choose Matugen to switch modes"
+      },
+      "community_banner": {
+        "title": "Try community presets",
+        "desc": "Find themes made by other people and install them in one click",
+        "open": "Open in settings",
+        "website": "Visit website",
+        "new": "New"
       }
     },
     "file_picker": {
@@ -1880,9 +1962,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Downloading wallpaper...",
+      "download_failed": "Download failed",
       "type_to_search": "Type something to search...",
       "search_paused": "Search paused",
       "searching_ddg": "Searching for wallpapers...",
+      "search_rate_limited": "Search rate limited, try again soon",
+      "search_failed": "Search failed",
       "generating_thumbnails": "Generating thumbnails...",
       "no_wallpapers_found": "No wallpapers found",
       "videos": "Videos",
@@ -2186,6 +2271,7 @@
       "cmd_status": "Check running status of the daemon service",
       "options": "Options:",
       "opt_verbose": "Enable verbose output logging",
+      "opt_vulkan": "Render the shell with Vulkan instead of OpenGL",
       "opt_version": "Show version information and exit",
       "opt_help": "Show this help message and exit",
       "stopped": "Serpantinum daemon stopped.",
@@ -2592,6 +2678,12 @@
   },
   "whatsnew": {
     "title": "What's new",
-    "exit": "Exit"
+    "exit": "Exit",
+    "notes": {
+      "preset_sharing": "Preset sharing fixes: shared presets now keep all their settings, bar styles and widgets",
+      "preset_scaling": "Preset widgets adapt to your screen size and aspect ratio",
+      "preset_images": "Image widgets in presets now come with their pictures",
+      "preset_widgets": "Notes, user and GitHub widgets can now be shared in presets"
+    }
   }
 }

@@ -1,3 +1,60 @@
+### 2.6.2
+
+- feat(whatsnew): add 2.6.2 release notes
+- fix(presets): keep monitor settings out of presets and place rotated widgets correctly
+- feat(presets): filter community presets by palette color groups on the website
+- feat(presets): allow notes, user and GitHub widgets in shared presets
+- fix(bar): skip christmas media garland paint when there are no swags
+- feat(presets): block uploads of presets with no settings and explain how to fix it
+- fix(widgets): keep widget settings in saved and applied widget presets
+- fix(presets): render widget settings like wave style in preset previews
+- feat(presets): share image widgets with their images
+- fix(presets): keep edge-flush widgets flush when scaling layouts
+- feat(presets): scale widget layouts to the screen a preset is applied on
+- fix(daemon): default to OpenGL and make Vulkan opt-in with --vulkan
+- fix(presets): keep notification sound and timeouts out of presets
+- fix(presets): clear desktop widgets when applying a preset without widgets
+- fix(presets): keep app theming and per-monitor workspaces out of presets
+- fix(presets): stop sharing and applying pinned dock apps
+- fix(presets): reset visual settings a preset does not set to their defaults when applying
+- fix(presets): turn christmas decorations off when a preset does not enable them
+- feat(presets-worker): raise upload limits to 100 presets and 10 uploads a day
+- fix(presets): include settings when sharing a preset from its card
+
+### 2.6.1
+
+- feat(whatsnew): add 2.6.1 release notes
+- feat(website): let users type their own preset tags and filter by popular tags
+- feat(presets-worker): replace fixed tags with user tags and add tags endpoint
+- fix(inputs): propagate Escape when AnimatedCharField does not handle it
+- fix(notifications): center fallback icon inside material cookie
+- fix(presets): cap total unpacked size of preset bundles
+- style(presets): enlarge preset install popup
+- feat(website): add community presets store with browse, view and upload pages
+- feat(presets): add community presets with install popup, .serp.zip sharing and nested presets sidebar
+- feat(presets-worker): add community presets api worker backed by d1 and github storage
+- feat(bar): add per-module accent color selector to bar module settings
+- fix(installer): accept spaces in sudo password input
+- style(wallpaper): remove search resolution badge border and nudge it left
+- feat(wallpaper): load search results on demand while scrolling up to 200 items and remove pause button
+- fix(wallpaper): avoid unnecessary second DDG page requests and retry transient rate limits
+- feat(wallpaper): stream DDG search results with resolution badges and faster picker scrolling
+- chore: pin serpantinum-audio 0.4.1
+- feat(lock): add adjustable background blur slider to lockscreen settings (#629)
+- fix(wallpaper): stop copying the applied wallpaper into the cache
+- feat(bar): replace magnify tray style with halloween decorations
+- chore(aur): bundle Ski 0.7.3
+- fix(guide): add tray to the bar module chips so its style card can be opened (#640)
+- feat(lock): add liquid drop, tile flip and glitch melt intro animations
+- feat(lock): add shatter, page curl and ember burn intros that uncover the lock widgets with the wallpaper
+- fix(niri): open popups on the focused output even when it has no windows
+- feat(lock): selectable lock animations with a christmas blizzard intro
+- perf(bar): drive christmas faces from the shared festive clock and render bulbs and snowfall with shaders
+- fix(ski): create DBus services dir with mode 755 regardless of umask
+- perf(quickactions): render floating panel christmas decor with shaders and a shared 30 Hz festive clock
+- Merge pull request #638 from thomasmarier1244/fix/ski-bedrock-crossfs
+- fix(ski): use mkdir -p for DBus services dir on crossfs
+
 ### 2.6.0
 
 - feat(website): pin christmas lights to navbar items and add navbar snow, sparkles and holly

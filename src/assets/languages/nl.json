@@ -48,6 +48,8 @@
       "theme_wallpapers": "Achtergronden",
       "general_main": "Algemeen",
       "general_presets": "Voorinstellingen",
+      "general_presets_personal": "Persoonlijk",
+      "general_presets_community": "Community",
       "general_weather": "Weer",
       "notifications_main": "Meldingen",
       "notifications_styles": "Stijlen"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Kerstmis"
+        },
+        "share": {
+          "done": "Preset geëxporteerd",
+          "saved": "Opgeslagen in {path}",
+          "failed": "Kan preset niet exporteren",
+          "button": "Delen"
+        },
+        "community": {
+          "installed": "Geïnstalleerd",
+          "installed_empty": "Nog geen community-presets geïnstalleerd",
+          "browse_button": "Presets bekijken",
+          "by": "door {author}",
+          "downloads": "{count} downloads",
+          "installing": "Installeren",
+          "loading": "Laden",
+          "offline": "Kan de presetwinkel niet bereiken. Controleer je verbinding",
+          "notfound": "Deze preset bestaat niet meer",
+          "error": "De presetwinkel gaf een fout terug",
+          "verify_failed": "De gedownloade bestanden hebben de controle niet doorstaan",
+          "install_failed": "Kan de preset niet installeren",
+          "install": {
+            "title": "Deze preset installeren?",
+            "button": "Installeren",
+            "apply": "Installeren en toepassen",
+            "applying": "Voorinstelling toepassen"
+          },
+          "from_file": "Uit een bestand",
+          "file_invalid": "Dit bestand is geen geldige preset",
+          "file_toolarge": "Dit presetbestand is te groot"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Aangepast",
           "follows_hint": "Volgt de achtergrond",
           "none": "Geen achtergrond geselecteerd"
+        },
+        "intro": {
+          "mode": {
+            "title": "Vergrendelanimatie",
+            "random": "Willekeurig",
+            "custom": "Eigen selectie",
+            "desc_random": "Gebruik elke keer dat het scherm vergrendelt een willekeurige animatie",
+            "desc_custom": "Kies willekeurig uit de geselecteerde animaties. Klik op voorbeelden om ze toe te voegen of te verwijderen"
+          },
+          "wave": {
+            "name": "Golf"
+          },
+          "christmas": {
+            "name": "Kerstsneeuwstorm"
+          },
+          "shatter": {
+            "name": "Versplinteren"
+          },
+          "curl": {
+            "name": "Omkrullende pagina"
+          },
+          "burn": {
+            "name": "Gloeibrand"
+          },
+          "drop": {
+            "name": "Vloeistofdruppel"
+          },
+          "flip": {
+            "name": "Tegelomslag"
+          },
+          "glitch": {
+            "name": "Glitchsmelt"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Achtergrondvervaging",
+          "desc": "Hoe sterk de achtergrond van het vergrendelscherm wordt vervaagd"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Accentkleur",
+        "desc": "Kies welke themakleur deze module gebruikt"
+      },
       "modules": {
         "vis": "Visualisator",
         "actions": "Acties",
@@ -809,10 +881,12 @@
           "desc": "Kies het uiterlijk van het systeemvak",
           "name": {
             "default": "Standaard",
-            "christmas": "Kerst"
+            "christmas": "Kerst",
+            "halloween": "Halloween"
           },
           "default": "Eenvoudige systeemvakpictogrammen",
-          "christmas": "Elke app krijgt een eigen feestelijke versiering"
+          "christmas": "Elke app krijgt een eigen feestelijke versiering",
+          "halloween": "Pompoenen, vleermuizen, spinnen en spoken waren rond in je apps"
         }
       }
     },
@@ -829,7 +903,8 @@
       "colors": {
         "title": "Kleurthema's",
         "desc": "Selecteer een vooraf gedefinieerd kleurenpalet of maak een eigen thema.",
-        "search": "Thema's zoeken..."
+        "search": "Thema's zoeken...",
+        "create": "Maken"
       },
       "wallpaper": {
         "title": "Achtergrondmap",
@@ -991,6 +1066,13 @@
         "light": "Licht",
         "dark": "Donker",
         "fixed": "Bepaald door het gekozen kleurthema. Kies Matugen om de modus te wisselen"
+      },
+      "community_banner": {
+        "title": "Probeer community-presets",
+        "desc": "Vind thema's van anderen en installeer ze met één klik",
+        "open": "Openen in instellingen",
+        "website": "Website bezoeken",
+        "new": "Nieuw"
       }
     },
     "file_picker": {
@@ -1861,9 +1943,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Achtergrond downloaden...",
+      "download_failed": "Downloaden mislukt",
       "type_to_search": "Typ iets om te zoeken...",
       "search_paused": "Zoeken gepauzeerd",
       "searching_ddg": "Zoeken naar achtergronden...",
+      "search_rate_limited": "Zoeklimiet bereikt, probeer het straks opnieuw",
+      "search_failed": "Zoeken mislukt",
       "generating_thumbnails": "Miniaturen genereren...",
       "no_wallpapers_found": "Geen achtergronden gevonden",
       "videos": "Video's",
@@ -2167,6 +2252,7 @@
       "cmd_status": "Status van de actieve daemonservice controleren",
       "options": "Opties:",
       "opt_verbose": "Uitgebreide loguitvoer inschakelen",
+      "opt_vulkan": "Shell renderen met Vulkan in plaats van OpenGL",
       "opt_version": "Versie-informatie weergeven en afsluiten",
       "opt_help": "Dit helpbericht weergeven en afsluiten",
       "stopped": "Serpantinum-daemon gestopt.",
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "Wat is er nieuw",
-    "exit": "Afsluiten"
+    "exit": "Afsluiten",
+    "notes": {
+      "preset_sharing": "Oplossingen voor het delen van presets: gedeelde presets behouden nu al hun instellingen, balkstijlen en widgets",
+      "preset_scaling": "Preset-widgets passen zich aan het formaat en de beeldverhouding van je scherm aan",
+      "preset_images": "Afbeeldingswidgets in presets bevatten nu hun afbeeldingen",
+      "preset_widgets": "Notitie-, gebruikers- en GitHub-widgets kunnen nu in presets worden gedeeld"
+    }
   }
 }

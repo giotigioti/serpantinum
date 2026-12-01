@@ -448,9 +448,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "壁紙をダウンロード中...",
+      "download_failed": "ダウンロードに失敗しました",
       "type_to_search": "検索キーワードを入力...",
       "search_paused": "検索を一時停止しました",
       "searching_ddg": "壁紙を検索中...",
+      "search_rate_limited": "検索のレート制限に達しました。しばらくしてから再試行してください",
+      "search_failed": "検索に失敗しました",
       "generating_thumbnails": "サムネイルを生成中...",
       "no_wallpapers_found": "壁紙が見つかりませんでした",
       "videos": "動画",
@@ -754,6 +757,7 @@
       "cmd_status": "デーモンサービスの実行ステータスを確認",
       "options": "オプション:",
       "opt_verbose": "詳細ログ出力を有効化",
+      "opt_vulkan": "OpenGL の代わりに Vulkan でシェルを描画",
       "opt_version": "バージョン情報を表示して終了",
       "opt_help": "このヘルプメッセージを表示して終了",
       "stopped": "Serpantinum デーモンを停止しました。",
@@ -1056,6 +1060,8 @@
       "theme_wallpapers": "壁紙",
       "general_main": "一般",
       "general_presets": "プリセット",
+      "general_presets_personal": "個人",
+      "general_presets_community": "コミュニティ",
       "general_weather": "天気",
       "notifications_main": "通知",
       "notifications_styles": "スタイル"
@@ -1350,6 +1356,35 @@
         },
         "system": {
           "christmas": "クリスマス"
+        },
+        "share": {
+          "done": "プリセットをエクスポートしました",
+          "saved": "{path} に保存しました",
+          "failed": "プリセットをエクスポートできませんでした",
+          "button": "共有"
+        },
+        "community": {
+          "installed": "インストール済み",
+          "installed_empty": "インストール済みのコミュニティプリセットはまだありません",
+          "browse_button": "プリセットを見る",
+          "by": "作者: {author}",
+          "downloads": "{count} 回ダウンロード",
+          "installing": "インストール中",
+          "loading": "読み込み中",
+          "offline": "プリセットストアに接続できません。接続を確認してください",
+          "notfound": "このプリセットは存在しなくなりました",
+          "error": "プリセットストアがエラーを返しました",
+          "verify_failed": "ダウンロードしたファイルの検証に失敗しました",
+          "install_failed": "プリセットをインストールできませんでした",
+          "install": {
+            "title": "このプリセットをインストールしますか?",
+            "button": "インストール",
+            "apply": "インストールして適用",
+            "applying": "プリセットを適用中"
+          },
+          "from_file": "ファイルから",
+          "file_invalid": "このファイルは有効なプリセットではありません",
+          "file_toolarge": "このプリセットファイルは大きすぎます"
         }
       }
     },
@@ -1431,10 +1466,51 @@
           "custom": "カスタム",
           "follows_hint": "壁紙に従います",
           "none": "背景が選択されていません"
+        },
+        "intro": {
+          "mode": {
+            "title": "ロックアニメーション",
+            "random": "ランダム",
+            "custom": "カスタム",
+            "desc_random": "画面をロックするたびにランダムなアニメーションを使用します",
+            "desc_custom": "選択したアニメーションからランダムに選びます。プレビューをクリックして追加・削除します"
+          },
+          "wave": {
+            "name": "ウェーブ"
+          },
+          "christmas": {
+            "name": "クリスマスの吹雪"
+          },
+          "shatter": {
+            "name": "粉砕"
+          },
+          "curl": {
+            "name": "ページめくり"
+          },
+          "burn": {
+            "name": "残り火"
+          },
+          "drop": {
+            "name": "水滴"
+          },
+          "flip": {
+            "name": "タイルフリップ"
+          },
+          "glitch": {
+            "name": "グリッチメルト"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "背景のぼかし",
+          "desc": "ロック画面の背景をぼかす強さ"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "アクセントカラー",
+        "desc": "このモジュールで使うテーマカラーを選択します"
+      },
       "modules": {
         "vis": "ビジュアライザー",
         "actions": "アクション",
@@ -1817,10 +1893,12 @@
           "desc": "システムトレイの見た目を選択",
           "name": {
             "default": "デフォルト",
-            "christmas": "クリスマス"
+            "christmas": "クリスマス",
+            "halloween": "ハロウィン"
           },
           "default": "シンプルなトレイアイコン",
-          "christmas": "アプリごとに専用の飾りが付きます"
+          "christmas": "アプリごとに専用の飾りが付きます",
+          "halloween": "カボチャやコウモリ、クモ、オバケがアプリに住みつきます"
         }
       }
     },
@@ -1837,7 +1915,8 @@
       "colors": {
         "title": "カラーテーマ",
         "desc": "事前定義されたカラーパレットプリセットを選択するか、独自のカスタムテーマを作成します。",
-        "search": "テーマを検索..."
+        "search": "テーマを検索...",
+        "create": "作成"
       },
       "wallpaper": {
         "title": "壁紙ディレクトリ",
@@ -1999,6 +2078,13 @@
         "light": "ライト",
         "dark": "ダーク",
         "fixed": "選択中のカラーテーマで固定されています。モードを切り替えるには Matugen を選択してください"
+      },
+      "community_banner": {
+        "title": "コミュニティプリセットを試す",
+        "desc": "他のユーザーが作ったテーマを見つけて、ワンクリックでインストール",
+        "open": "設定で開く",
+        "website": "ウェブサイトを開く",
+        "new": "新機能"
       }
     },
     "file_picker": {
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "新機能",
-    "exit": "終了"
+    "exit": "終了",
+    "notes": {
+      "preset_sharing": "プリセット共有の修正：共有したプリセットがすべての設定、バーのスタイル、ウィジェットを保持するようになりました",
+      "preset_scaling": "プリセットのウィジェットが画面のサイズと縦横比に合わせて調整されます",
+      "preset_images": "プリセットの画像ウィジェットに画像が含まれるようになりました",
+      "preset_widgets": "メモ、ユーザー、GitHub ウィジェットをプリセットで共有できるようになりました"
+    }
   }
 }

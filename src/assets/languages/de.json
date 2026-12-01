@@ -48,6 +48,8 @@
       "theme_wallpapers": "Hintergründe",
       "general_main": "Allgemein",
       "general_presets": "Voreinstellungen",
+      "general_presets_personal": "Persönlich",
+      "general_presets_community": "Community",
       "general_weather": "Wetter",
       "notifications_main": "Benachrichtigungen",
       "notifications_styles": "Stile"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Weihnachten"
+        },
+        "share": {
+          "done": "Preset exportiert",
+          "saved": "Gespeichert unter {path}",
+          "failed": "Preset konnte nicht exportiert werden",
+          "button": "Teilen"
+        },
+        "community": {
+          "installed": "Installiert",
+          "installed_empty": "Noch keine Community-Presets installiert",
+          "browse_button": "Presets durchsuchen",
+          "by": "von {author}",
+          "downloads": "{count} Downloads",
+          "installing": "Wird installiert",
+          "loading": "Wird geladen",
+          "offline": "Preset-Store nicht erreichbar. Überprüfe deine Verbindung",
+          "notfound": "Dieses Preset existiert nicht mehr",
+          "error": "Der Preset-Store hat einen Fehler gemeldet",
+          "verify_failed": "Die heruntergeladenen Dateien haben die Prüfung nicht bestanden",
+          "install_failed": "Preset konnte nicht installiert werden",
+          "install": {
+            "title": "Dieses Preset installieren?",
+            "button": "Installieren",
+            "apply": "Installieren und anwenden",
+            "applying": "Voreinstellung wird angewendet"
+          },
+          "from_file": "Aus einer Datei",
+          "file_invalid": "Diese Datei ist kein gültiges Preset",
+          "file_toolarge": "Diese Preset-Datei ist zu groß"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Benutzerdefiniert",
           "follows_hint": "Folgt dem Hintergrundbild",
           "none": "Kein Hintergrund ausgewählt"
+        },
+        "intro": {
+          "mode": {
+            "title": "Sperranimation",
+            "random": "Zufällig",
+            "custom": "Eigene Auswahl",
+            "desc_random": "Bei jeder Bildschirmsperre eine zufällige Animation verwenden",
+            "desc_custom": "Zufällig aus den ausgewählten Animationen wählen. Klicke auf Vorschauen, um sie hinzuzufügen oder zu entfernen"
+          },
+          "wave": {
+            "name": "Welle"
+          },
+          "christmas": {
+            "name": "Weihnachtlicher Schneesturm"
+          },
+          "shatter": {
+            "name": "Zersplittern"
+          },
+          "curl": {
+            "name": "Seitenumschlag"
+          },
+          "burn": {
+            "name": "Glutbrand"
+          },
+          "drop": {
+            "name": "Flüssigkeitstropfen"
+          },
+          "flip": {
+            "name": "Kachelumdrehung"
+          },
+          "glitch": {
+            "name": "Glitch-Schmelze"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Hintergrundunschärfe",
+          "desc": "Wie stark der Hintergrund des Sperrbildschirms weichgezeichnet wird"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Akzentfarbe",
+        "desc": "Wähle, welche Designfarbe dieses Modul verwendet"
+      },
       "modules": {
         "vis": "Visualizer",
         "actions": "Aktionen",
@@ -809,10 +881,12 @@
           "desc": "Wähle das Aussehen des Systemtrays",
           "name": {
             "default": "Standard",
-            "christmas": "Weihnachten"
+            "christmas": "Weihnachten",
+            "halloween": "Halloween"
           },
           "default": "Schlichte Tray-Symbole",
-          "christmas": "Jede App bekommt ihre eigene festliche Dekoration"
+          "christmas": "Jede App bekommt ihre eigene festliche Dekoration",
+          "halloween": "Kürbisse, Fledermäuse, Spinnen und Geister spuken in deinen Apps"
         }
       }
     },
@@ -829,7 +903,8 @@
       "colors": {
         "title": "Farbdesigns",
         "desc": "Vordefinierte Farbpalette wählen oder eigenes Design erstellen.",
-        "search": "Designs suchen..."
+        "search": "Designs suchen...",
+        "create": "Erstellen"
       },
       "wallpaper": {
         "title": "Hintergrundbild-Ordner",
@@ -991,6 +1066,13 @@
         "light": "Hell",
         "dark": "Dunkel",
         "fixed": "Vom gewählten Farbthema vorgegeben. Wähle Matugen, um den Modus zu wechseln"
+      },
+      "community_banner": {
+        "title": "Community-Presets ausprobieren",
+        "desc": "Finde Themes von anderen Nutzern und installiere sie mit einem Klick",
+        "open": "In den Einstellungen öffnen",
+        "website": "Website besuchen",
+        "new": "Neu"
       }
     },
     "file_picker": {
@@ -1862,9 +1944,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Hintergrundbild wird heruntergeladen...",
+      "download_failed": "Download fehlgeschlagen",
       "type_to_search": "Suchbegriff eingeben...",
       "search_paused": "Suche pausiert",
       "searching_ddg": "Hintergrundbilder werden gesucht...",
+      "search_rate_limited": "Suchlimit erreicht, bitte bald erneut versuchen",
+      "search_failed": "Suche fehlgeschlagen",
       "generating_thumbnails": "Vorschaubilder werden erstellt...",
       "no_wallpapers_found": "Keine Hintergrundbilder gefunden",
       "videos": "Videos",
@@ -2168,6 +2253,7 @@
       "cmd_status": "Status des Daemon-Dienstes prüfen",
       "options": "Optionen:",
       "opt_verbose": "Ausführliche Protokollausgabe aktivieren",
+      "opt_vulkan": "Shell mit Vulkan statt OpenGL rendern",
       "opt_version": "Versionsinformationen anzeigen und beenden",
       "opt_help": "Diese Hilfemeldung anzeigen und beenden",
       "stopped": "Serpantinum-Daemon beendet.",
@@ -2564,6 +2650,12 @@
   },
   "whatsnew": {
     "title": "Was ist neu",
-    "exit": "Beenden"
+    "exit": "Beenden",
+    "notes": {
+      "preset_sharing": "Fehlerbehebungen beim Teilen von Presets: geteilte Presets behalten jetzt alle Einstellungen, Leistenstile und Widgets",
+      "preset_scaling": "Preset-Widgets passen sich an Größe und Seitenverhältnis deines Bildschirms an",
+      "preset_images": "Bild-Widgets in Presets enthalten jetzt ihre Bilder",
+      "preset_widgets": "Notiz-, Benutzer- und GitHub-Widgets können jetzt in Presets geteilt werden"
+    }
   }
 }

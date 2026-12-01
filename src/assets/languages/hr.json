@@ -48,6 +48,8 @@
       "theme_wallpapers": "Pozadine",
       "general_main": "Općenito",
       "general_presets": "Predlošci",
+      "general_presets_personal": "Osobno",
+      "general_presets_community": "Zajednica",
       "general_weather": "Vrijeme",
       "notifications_main": "Obavijesti",
       "notifications_styles": "Stilovi"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Božić"
+        },
+        "share": {
+          "done": "Predložak izvezen",
+          "saved": "Spremljeno u {path}",
+          "failed": "Izvoz predloška nije uspio",
+          "button": "Podijeli"
+        },
+        "community": {
+          "installed": "Instalirano",
+          "installed_empty": "Još nema instaliranih predložaka zajednice",
+          "browse_button": "Pregledaj predloške",
+          "by": "autor: {author}",
+          "downloads": "Preuzimanja: {count}",
+          "installing": "Instaliranje",
+          "loading": "Učitavanje",
+          "offline": "Nije moguće doći do trgovine predložaka. Provjerite vezu",
+          "notfound": "Ovaj predložak više ne postoji",
+          "error": "Trgovina predložaka vratila je pogrešku",
+          "verify_failed": "Preuzete datoteke nisu prošle provjeru",
+          "install_failed": "Instalacija predloška nije uspjela",
+          "install": {
+            "title": "Instalirati ovaj predložak?",
+            "button": "Instaliraj",
+            "apply": "Instaliraj i primijeni",
+            "applying": "Primjena predloška"
+          },
+          "from_file": "Iz datoteke",
+          "file_invalid": "Ova datoteka nije valjana unaprijed postavka",
+          "file_toolarge": "Ova datoteka unaprijed postavke je prevelika"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Prilagođeno",
           "follows_hint": "Prati pozadinu",
           "none": "Nije odabrana pozadina"
+        },
+        "intro": {
+          "mode": {
+            "title": "Animacija zaključavanja",
+            "random": "Nasumično",
+            "custom": "Prilagođeni skup",
+            "desc_random": "Koristi nasumičnu animaciju pri svakom zaključavanju zaslona",
+            "desc_custom": "Biraj nasumično između odabranih animacija. Klikni na preglede da ih dodaš ili ukloniš"
+          },
+          "wave": {
+            "name": "Val"
+          },
+          "christmas": {
+            "name": "Božićna mećava"
+          },
+          "shatter": {
+            "name": "Razbijanje"
+          },
+          "curl": {
+            "name": "Savijanje stranice"
+          },
+          "burn": {
+            "name": "Izgaranje žara"
+          },
+          "drop": {
+            "name": "Tekuća kap"
+          },
+          "flip": {
+            "name": "Okretanje pločica"
+          },
+          "glitch": {
+            "name": "Glitch topljenje"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Zamućenje pozadine",
+          "desc": "Koliko je jako zamućena pozadina zaključanog zaslona"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Boja naglaska",
+        "desc": "Odaberite koju boju teme koristi ovaj modul"
+      },
       "modules": {
         "vis": "Vizualizator",
         "actions": "Radnje",
@@ -809,10 +881,12 @@
           "desc": "Odaberite izgled sistemske trake",
           "name": {
             "default": "Zadano",
-            "christmas": "Božić"
+            "christmas": "Božić",
+            "halloween": "Noć vještica"
           },
           "default": "Obične ikone trake",
-          "christmas": "Svaka aplikacija dobiva vlastiti blagdanski ukras"
+          "christmas": "Svaka aplikacija dobiva vlastiti blagdanski ukras",
+          "halloween": "Bundeve, šišmiši, pauci i duhovi opsjedaju tvoje aplikacije"
         }
       }
     },
@@ -845,7 +919,8 @@
       "colors": {
         "title": "Teme boja",
         "desc": "Odaberite unaprijed definiranu paletu boja ili izradite vlastitu temu.",
-        "search": "Pretraži teme..."
+        "search": "Pretraži teme...",
+        "create": "Stvori"
       },
       "wallpaper": {
         "title": "Direktorij pozadina",
@@ -991,6 +1066,13 @@
         "light": "Svijetlo",
         "dark": "Tamno",
         "fixed": "Određeno odabranom temom boja. Odaberite Matugen za promjenu načina rada."
+      },
+      "community_banner": {
+        "title": "Isprobajte predloške zajednice",
+        "desc": "Pronađite teme koje su izradili drugi i instalirajte ih jednim klikom",
+        "open": "Otvori u postavkama",
+        "website": "Posjetite web-stranicu",
+        "new": "Novo"
       }
     },
     "file_picker": {
@@ -1861,9 +1943,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Preuzimanje pozadine...",
+      "download_failed": "Preuzimanje nije uspjelo",
       "type_to_search": "Upišite nešto za pretraživanje...",
       "search_paused": "Pretraživanje je pauzirano",
       "searching_ddg": "Traženje pozadina...",
+      "search_rate_limited": "Ograničenje pretraživanja, pokušajte uskoro ponovno",
+      "search_failed": "Pretraživanje nije uspjelo",
       "generating_thumbnails": "Izrada minijatura...",
       "no_wallpapers_found": "Nisu pronađene pozadine",
       "videos": "Videozapisi",
@@ -2167,6 +2252,7 @@
       "cmd_status": "Provjeri stanje pokrenutog servisa",
       "options": "Opcije:",
       "opt_verbose": "Omogući detaljno zapisivanje",
+      "opt_vulkan": "Iscrtavaj ljusku pomoću Vulkana umjesto OpenGL-a",
       "opt_version": "Prikaži informacije o verziji i izađi",
       "opt_help": "Prikaži ovu poruku pomoći i izađi",
       "stopped": "Serpantinum servis je zaustavljen.",
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "Što je novo",
-    "exit": "Izlaz"
+    "exit": "Izlaz",
+    "notes": {
+      "preset_sharing": "Ispravci dijeljenja predložaka: dijeljeni predlošci sada zadržavaju sve postavke, stilove trake i widgete",
+      "preset_scaling": "Widgeti predložaka prilagođavaju se veličini i omjeru vašeg zaslona",
+      "preset_images": "Widgeti slika u predlošcima sada dolaze sa svojim slikama",
+      "preset_widgets": "Widgeti bilješki, korisnika i GitHuba sada se mogu dijeliti u predlošcima"
+    }
   }
 }

@@ -48,6 +48,8 @@
       "theme_wallpapers": "Hình nền",
       "general_main": "Chung",
       "general_presets": "Cấu hình sẵn",
+      "general_presets_personal": "Cá nhân",
+      "general_presets_community": "Cộng đồng",
       "general_weather": "Thời tiết",
       "notifications_main": "Thông báo",
       "notifications_styles": "Kiểu"
@@ -342,6 +344,35 @@
         },
         "system": {
           "christmas": "Giáng sinh"
+        },
+        "share": {
+          "done": "Đã xuất cài đặt sẵn",
+          "saved": "Đã lưu vào {path}",
+          "failed": "Không thể xuất cài đặt sẵn",
+          "button": "Chia sẻ"
+        },
+        "community": {
+          "installed": "Đã cài đặt",
+          "installed_empty": "Chưa cài cài đặt sẵn nào của cộng đồng",
+          "browse_button": "Duyệt cài đặt sẵn",
+          "by": "bởi {author}",
+          "downloads": "{count} lượt tải",
+          "installing": "Đang cài đặt",
+          "loading": "Đang tải",
+          "offline": "Không thể kết nối tới kho cài đặt sẵn. Hãy kiểm tra kết nối",
+          "notfound": "Cài đặt sẵn này không còn tồn tại",
+          "error": "Kho cài đặt sẵn trả về lỗi",
+          "verify_failed": "Các tệp đã tải xuống không vượt qua bước xác minh",
+          "install_failed": "Không thể cài đặt cài đặt sẵn",
+          "install": {
+            "title": "Cài đặt cài đặt sẵn này?",
+            "button": "Cài đặt",
+            "apply": "Cài đặt và áp dụng",
+            "applying": "Đang áp dụng cài đặt sẵn"
+          },
+          "from_file": "Từ một tệp",
+          "file_invalid": "Tệp này không phải là cấu hình sẵn hợp lệ",
+          "file_toolarge": "Tệp cấu hình sẵn này quá lớn"
         }
       }
     },
@@ -423,10 +454,51 @@
           "custom": "Tùy chỉnh",
           "follows_hint": "Đang theo hình nền",
           "none": "Chưa chọn nền"
+        },
+        "intro": {
+          "mode": {
+            "title": "Hiệu ứng khóa màn hình",
+            "random": "Ngẫu nhiên",
+            "custom": "Tùy chọn",
+            "desc_random": "Dùng hiệu ứng ngẫu nhiên mỗi lần khóa màn hình",
+            "desc_custom": "Chọn ngẫu nhiên từ các hiệu ứng đã chọn. Nhấp vào bản xem trước để thêm hoặc bỏ"
+          },
+          "wave": {
+            "name": "Sóng"
+          },
+          "christmas": {
+            "name": "Bão tuyết Giáng sinh"
+          },
+          "shatter": {
+            "name": "Vỡ vụn"
+          },
+          "curl": {
+            "name": "Cuộn trang"
+          },
+          "burn": {
+            "name": "Cháy tàn lửa"
+          },
+          "drop": {
+            "name": "Giọt chất lỏng"
+          },
+          "flip": {
+            "name": "Lật ô"
+          },
+          "glitch": {
+            "name": "Tan chảy nhiễu"
+          }
+        },
+        "wallpaper_blur": {
+          "title": "Làm mờ nền",
+          "desc": "Mức độ làm mờ nền màn hình khóa"
         }
       }
     },
     "bar": {
+      "accent": {
+        "title": "Màu nhấn",
+        "desc": "Chọn màu chủ đề mà mô-đun này sử dụng"
+      },
       "modules": {
         "vis": "Trình hiển thị âm thanh",
         "actions": "Thao tác",
@@ -809,10 +881,12 @@
           "desc": "Chọn giao diện của khay hệ thống",
           "name": {
             "default": "Mặc định",
-            "christmas": "Giáng sinh"
+            "christmas": "Giáng sinh",
+            "halloween": "Halloween"
           },
           "default": "Biểu tượng khay đơn giản",
-          "christmas": "Mỗi ứng dụng có một món trang trí lễ hội riêng"
+          "christmas": "Mỗi ứng dụng có một món trang trí lễ hội riêng",
+          "halloween": "Bí ngô, dơi, nhện và hồn ma ám vào ứng dụng của bạn"
         }
       }
     },
@@ -829,7 +903,8 @@
       "colors": {
         "title": "Chủ đề màu sắc",
         "desc": "Chọn một bảng màu có sẵn hoặc tạo chủ đề tùy chỉnh của riêng bạn.",
-        "search": "Tìm kiếm chủ đề..."
+        "search": "Tìm kiếm chủ đề...",
+        "create": "Tạo"
       },
       "wallpaper": {
         "title": "Thư mục hình nền",
@@ -991,6 +1066,13 @@
         "light": "Sáng",
         "dark": "Tối",
         "fixed": "Được cố định bởi chủ đề màu đã chọn. Hãy chọn Matugen để đổi chế độ"
+      },
+      "community_banner": {
+        "title": "Thử các preset của cộng đồng",
+        "desc": "Tìm chủ đề do người khác tạo và cài đặt chỉ với một cú nhấp",
+        "open": "Mở trong cài đặt",
+        "website": "Truy cập trang web",
+        "new": "Mới"
       }
     },
     "file_picker": {
@@ -1861,9 +1943,12 @@
   "wallpaper": {
     "notifications": {
       "downloading": "Đang tải xuống hình nền...",
+      "download_failed": "Tải xuống thất bại",
       "type_to_search": "Nhập gì đó để tìm kiếm...",
       "search_paused": "Đã tạm dừng tìm kiếm",
       "searching_ddg": "Đang tìm kiếm hình nền...",
+      "search_rate_limited": "Đã đạt giới hạn tìm kiếm, vui lòng thử lại sau",
+      "search_failed": "Tìm kiếm thất bại",
       "generating_thumbnails": "Đang tạo ảnh thu nhỏ...",
       "no_wallpapers_found": "Không tìm thấy hình nền nào",
       "videos": "Video",
@@ -2167,6 +2252,7 @@
       "cmd_status": "Kiểm tra trạng thái hoạt động của dịch vụ daemon",
       "options": "Các tùy chọn:",
       "opt_verbose": "Bật ghi nhật ký đầu ra chi tiết",
+      "opt_vulkan": "Kết xuất shell bằng Vulkan thay vì OpenGL",
       "opt_version": "Hiển thị thông tin phiên bản và thoát",
       "opt_help": "Hiển thị thông báo trợ giúp này và thoát",
       "stopped": "Đã dừng daemon Serpantinum.",
@@ -2563,6 +2649,12 @@
   },
   "whatsnew": {
     "title": "Có gì mới",
-    "exit": "Thoát"
+    "exit": "Thoát",
+    "notes": {
+      "preset_sharing": "Sửa lỗi chia sẻ preset: preset được chia sẻ giờ giữ lại toàn bộ cài đặt, kiểu thanh và widget",
+      "preset_scaling": "Widget của preset tự điều chỉnh theo kích thước và tỷ lệ màn hình của bạn",
+      "preset_images": "Widget hình ảnh trong preset giờ đi kèm hình ảnh của chúng",
+      "preset_widgets": "Giờ có thể chia sẻ widget ghi chú, người dùng và GitHub trong preset"
+    }
   }
 }
