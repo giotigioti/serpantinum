@@ -11,7 +11,7 @@ import { isValidTag, TAG_LIMIT } from "./tags";
 import { ipPrefix, sha256Hex, utcDay } from "./util";
 
 export const PAGE_SIZE = 24;
-const LIST_TTL = 60;
+const LIST_TTL = 300;
 const AUTO_HIDE_REPORTS = 3;
 const MAX_REPORTS_PER_DAY = 20;
 
@@ -33,13 +33,16 @@ export interface PresetRow {
   video_url: string | null;
   video_sha256: string | null;
   overlay_url: string | null;
+  lock_preview_urls: string | null;
   shell_version: string;
   downloads: number;
   likes: number;
+  comments: number;
   reports: number;
   trending: number;
   popular: number;
   hidden: number;
+  comment_version: number;
   login: string;
   avatar: string;
 }
@@ -56,6 +59,7 @@ export function summaryOf(row: PresetRow) {
     created: row.created,
     downloads: row.downloads,
     likes: row.likes,
+    comments: row.comments,
     previewUrl: row.preview_url,
     accent: JSON.parse(row.accent_json),
     video: !!row.video_url,
@@ -80,6 +84,7 @@ export async function detailOf(env: Env, row: PresetRow, user: User | null) {
     videoUrl: row.video_url ?? null,
     videoSha256: row.video_sha256 ?? null,
     overlayUrl: row.overlay_url ?? null,
+    lockPreviewUrls: row.lock_preview_urls ? (JSON.parse(row.lock_preview_urls) as string[]) : [],
     shellVersion: row.shell_version,
     hidden: !!row.hidden,
     likedByMe,
@@ -98,6 +103,16 @@ export function bumpListVersionStatement(env: Env): D1PreparedStatement {
 
 export async function bumpListVersion(env: Env): Promise<void> {
   await bumpListVersionStatement(env).run();
+}
+
+async function listCacheVersion(env: Env): Promise<string> {
+  const rows = await env.DB.prepare("SELECT key, value FROM meta WHERE key IN ('list_version', 'counts_version')").all<{ key: string; value: number }>();
+  const value = (key: string) => rows.results.find((row) => row.key === key)?.value ?? 0;
+  return `${value("list_version")}.${value("counts_version")}`;
+}
+
+export function bumpCountsVersionStatement(env: Env): D1PreparedStatement {
+  return env.DB.prepare("UPDATE meta SET value = value + 1 WHERE key = 'counts_version'");
 }
 
 type SortKey = "trending" | "popular" | "new";
@@ -199,7 +214,7 @@ export async function listPresets(ctx: Ctx): Promise<Response> {
     query.likedBy = (await requireUser(ctx)).id;
     return json(await buildList(ctx.env, query), 200, { "Cache-Control": "no-store" });
   }
-  const version = await listVersion(ctx.env);
+  const version = await listCacheVersion(ctx.env);
   const key = new Request(
     `https://list-cache.invalid/v1/presets?v=${version}&sort=${query.sort}&q=${encodeURIComponent(query.q)}&tag=${query.tag}&color=${query.color}&author=${encodeURIComponent(query.author.toLowerCase())}&cursor=${query.cursor}`,
   );
@@ -223,10 +238,19 @@ export async function listTags(ctx: Ctx): Promise<Response> {
   const cache = caches.default;
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { status: hit.status, headers: hit.headers });
-  const result = await ctx.env.DB.prepare(TOP_TAGS_SQL)
-    .bind(TAG_LIMIT)
-    .all<{ tag: string; count: number }>();
-  const body = JSON.stringify({ tags: result.results });
+  const snapshot = await ctx.env.DB.prepare("SELECT version, body FROM snapshots WHERE key = 'tags'").first<{ version: number; body: string }>();
+  let body = snapshot?.version === version ? snapshot.body : "";
+  if (!body) {
+    const result = await ctx.env.DB.prepare(TOP_TAGS_SQL)
+      .bind(TAG_LIMIT)
+      .all<{ tag: string; count: number }>();
+    body = JSON.stringify({ tags: result.results });
+    await ctx.env.DB.prepare(
+      "INSERT INTO snapshots(key, version, body) VALUES ('tags', ?, ?) ON CONFLICT(key) DO UPDATE SET version = excluded.version, body = excluded.body",
+    )
+      .bind(version, body)
+      .run();
+  }
   const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${LIST_TTL}` };
   ctx.ec.waitUntil(cache.put(key, new Response(body, { headers })));
   return new Response(body, { headers });
@@ -282,7 +306,10 @@ export async function like(ctx: Ctx): Promise<Response> {
     .bind(ctx.params.id, user.id)
     .run();
   if (result.meta.changes > 0) {
-    await ctx.env.DB.prepare("UPDATE presets SET likes = likes + 1, popular = popular + 3 WHERE id = ?").bind(ctx.params.id).run();
+    await ctx.env.DB.batch([
+      ctx.env.DB.prepare("UPDATE presets SET likes = likes + 1, popular = popular + 3 WHERE id = ?").bind(ctx.params.id),
+      bumpCountsVersionStatement(ctx.env),
+    ]);
   }
   return json({ likes: await likeCount(ctx.env, ctx.params.id) });
 }
@@ -294,9 +321,10 @@ export async function unlike(ctx: Ctx): Promise<Response> {
     .bind(ctx.params.id, user.id)
     .run();
   if (result.meta.changes > 0) {
-    await ctx.env.DB.prepare("UPDATE presets SET likes = MAX(likes - 1, 0), popular = MAX(popular - 3, 0) WHERE id = ?")
-      .bind(ctx.params.id)
-      .run();
+    await ctx.env.DB.batch([
+      ctx.env.DB.prepare("UPDATE presets SET likes = MAX(likes - 1, 0), popular = MAX(popular - 3, 0) WHERE id = ?").bind(ctx.params.id),
+      bumpCountsVersionStatement(ctx.env),
+    ]);
   }
   return json({ likes: await likeCount(ctx.env, ctx.params.id) });
 }
@@ -339,6 +367,7 @@ export async function deletePreset(ctx: Ctx): Promise<Response> {
     ctx.env.DB.prepare("DELETE FROM presets WHERE id = ?").bind(row.id),
     ctx.env.DB.prepare("DELETE FROM likes WHERE preset_id = ?").bind(row.id),
     ctx.env.DB.prepare("DELETE FROM reports WHERE preset_id = ?").bind(row.id),
+    ctx.env.DB.prepare("DELETE FROM comments WHERE preset_id = ?").bind(row.id),
     ctx.env.DB.prepare("DELETE FROM downloads_daily WHERE preset_id = ?").bind(row.id),
     bumpListVersionStatement(ctx.env),
   ]);
@@ -361,5 +390,11 @@ export async function setBanned(ctx: Ctx, banned: boolean): Promise<Response> {
     .bind(banned ? 1 : 0, ctx.params.login)
     .run();
   if (result.meta.changes === 0) throw new ApiError(404, "not_found", "User not found.");
+  await ctx.env.DB.batch([
+    ctx.env.DB.prepare(
+      "UPDATE presets SET comment_version = comment_version + 1, comments = (SELECT COUNT(*) FROM comments c JOIN users u ON u.id = c.user_id WHERE c.preset_id = presets.id AND u.banned = 0) WHERE id IN (SELECT DISTINCT c.preset_id FROM comments c JOIN users u ON u.id = c.user_id WHERE u.login = ? COLLATE NOCASE)",
+    ).bind(ctx.params.login),
+    bumpCountsVersionStatement(ctx.env),
+  ]);
   return noContent();
 }

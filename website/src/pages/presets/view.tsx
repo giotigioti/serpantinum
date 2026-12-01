@@ -4,7 +4,9 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 import AuthBar from '@site/src/components/Presets/AuthBar';
+import Comments from '@site/src/components/Presets/Comments';
 import Modal from '@site/src/components/Presets/Modal';
+import PreviewCarousel from '@site/src/components/Presets/PreviewCarousel';
 import {
   apiFetch,
   errorText,
@@ -204,7 +206,7 @@ function View(): ReactNode {
     <div className={`${styles.page} ${styles.pageWide}`}>
       <div className={preset ? styles.viewColumn : undefined}>
         <div className={styles.header}>
-          <Link to="/presets" className={styles.button}>
+          <Link to={`/presets${sessionStorage.getItem('presets:search') ?? ''}`} className={styles.button}>
             <svg viewBox="0 0 24 24" className={styles.backIcon} aria-hidden="true">
               <path d="M19 12H5m0 0l6-6m-6 6l6 6" />
             </svg>
@@ -234,18 +236,30 @@ function View(): ReactNode {
 
         {preset && (
           <div className={`${styles.viewLayout} ${sideHeight ? styles.viewReady : ''}`}>
-            <div
-              className={styles.previewFrame}
-              style={{aspectRatio: String(ratio), width: sideHeight ? sideHeight * ratio : undefined}}>
-              <img src={preset.previewUrl} alt={preset.name} />
-              {preset.videoUrl && (
-                <span className={styles.liveBadge}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 5.5v13l10.5-6.5z" />
-                  </svg>
-                  Live
-                </span>
-              )}
+            <div className={styles.viewMain} style={{width: sideHeight ? sideHeight * ratio : undefined}}>
+              <PreviewCarousel
+                alt={preset.name}
+                ratio={ratio}
+                slides={[
+                  {src: preset.previewUrl, label: 'Desktop'},
+                  ...(preset.lockPreviewUrls ?? []).map((src, i) => ({src, label: i === 0 ? 'Lockscreen' : 'Unlock'})),
+                ]}>
+                {preset.videoUrl && (
+                  <span className={styles.liveBadge}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5z" />
+                    </svg>
+                    Live
+                  </span>
+                )}
+              </PreviewCarousel>
+              <Comments
+                base={base}
+                presetId={preset.id}
+                presetMine={preset.mine}
+                total={preset.comments ?? 0}
+                session={session}
+              />
             </div>
 
             <div ref={sideRef} className={styles.side}>
