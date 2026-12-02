@@ -19,10 +19,10 @@ const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
 const MAX_BUNDLE_BYTES = 40 * 1024 * 1024 + MAX_VIDEO_BYTES;
 const MAX_ENTRY_BYTES = 40 * 1024 * 1024;
 const MAX_UNPACKED_BYTES = 80 * 1024 * 1024 + MAX_VIDEO_BYTES;
-const BUNDLE_ENTRY = /^(preset\.json|bar\.png|dock\.png|widgets\.png|lock-[01]\.png|wallpaper\.(jpe?g|png|webp|mp4|webm|mkv|mov)|images\/image-[0-5]\.(jpe?g|png|webp))$/i;
+const BUNDLE_ENTRY = /^(preset\.json|bar\.png|dock\.png|widgets\.png|lock-[01]\.png|wallpaper\.(jpe?g|png|webp|mp4|webm|mkv|mov)|images\/image-[0-9]\.(jpe?g|png|webp))$/i;
 const VIDEO_NAME = /\.(mp4|webm|mkv|mov)$/i;
 const MAX_OVERLAY_BYTES = 1536 * 1024;
-const IMAGE_NAME = /^image-[0-5]$/;
+const IMAGE_NAME = /^image-[0-9]$/;
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const MAX_IMAGE_EDGE = 2048;
 const MAX_WALLPAPER_BYTES = 10 * 1024 * 1024;
@@ -706,8 +706,8 @@ function Upload(): ReactNode {
 
       {incomplete && (
         <div className={styles.notice} style={{marginTop: '1.4rem'}}>
-          This preset is incomplete: it has no settings, so applying it would only change the wallpaper. Update Serpantinum by
-          running the <a href="/installation">installer</a> again and choosing Update, then share the preset again.
+          This preset is incomplete: it has no settings, so applying it would only change the wallpaper. Update Serpantinum with{' '}
+          <code>serpantinum update</code> (or see the <a href="/installation">installation guide</a>), then share the preset again.
         </div>
       )}
 
