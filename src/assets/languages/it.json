@@ -1091,7 +1091,7 @@
         "search_provider": {
           "title": "Fornitore di ricerca sfondi",
           "desc": "Dove il selettore di sfondi cerca sfondi online",
-          "ddg": "DuckDuckGo",
+          "ddg": "Ricerca web",
           "wallhaven": "Wallhaven"
         },
         "picker_style": {
@@ -2220,7 +2220,8 @@
       "notes": "Note",
       "text": "Testo",
       "uptime": "Tempo di attività",
-      "calendar": "Calendario"
+      "calendar": "Calendario",
+      "wellbeing": "Benessere"
     },
     "variants": {
       "digital": "Digitale",
@@ -2244,7 +2245,8 @@
       "circle": "Cerchio",
       "graph": "Grafico",
       "cover": "Copertina",
-      "month": "Mese"
+      "month": "Mese",
+      "week": "Settimana"
     },
     "presets": {
       "minimal": {
@@ -2279,6 +2281,7 @@
       "snakeSpeed": "Velocità",
       "lyricsLines": "Righe",
       "lyricsAlignment": "Allineamento",
+      "lyricsFontSize": "Dimensione carattere",
       "textContent": "Testo",
       "hideText": "Nascondi testo",
       "lineThickness": "Spessore",
@@ -2887,12 +2890,11 @@
     "title": "Novità",
     "exit": "Esci",
     "notes": {
-      "self_update": "Serpantinum ora si aggiorna da solo: le nuove versioni vengono scaricate in background e installate al riavvio della shell. Puoi anche eseguire serpantinum update",
-      "widgets": "Widget di uptime e calendario, una variante con copertina del widget musicale e un pulsante per duplicare nell'editor dei widget",
-      "bar_modules": "Moduli della barra per tempo davanti allo schermo e microfono, con stili a onda e a cerchio per il volume",
-      "accent_colors": "Colori di accento personalizzati per i moduli della barra, con selettore colore",
-      "media_mini": "Stile mini barra per il modulo multimediale",
-      "preset_suggestions": "Suggerimenti accanto ai preset della community e fino a 10 immagini nei preset condivisi"
+      "wellbeing_widget": "Widget desktop Benessere con varianti predefinita, compatta, cerchio e settimana",
+      "weather_widget": "Aspetto Material per il meteo e widget meteo completo rinnovato",
+      "christmas": "Decorazioni natalizie su calendario, tempo di attività e widget musica con copertina",
+      "lockscreen_editor": "Editor della schermata di blocco: duplica, opacità del solo sfondo e spostamento con le frecce",
+      "preset_fonts": "I preset della community ora includono il loro font quando Serpantinum non lo fornisce"
     }
   }
 }

@@ -214,6 +214,19 @@ QtObject {
                     ]
                 },
                 {
+                    id: "lyricsFontSize",
+                    type: "number",
+                    property: "lyricsFontSize",
+                    row: "bottom",
+                    variants: ["lyrics", "simpleLyrics"],
+                    defaultValue: 100,
+                    min: 50,
+                    max: 200,
+                    step: 10,
+                    decimals: 0,
+                    suffix: "%"
+                },
+                {
                     id: "hideText",
                     type: "toggle",
                     property: "hideText",
@@ -386,8 +399,24 @@ QtObject {
             defaultHeight: 180,
             defaultVariant: "default",
             variants: {
-                "default": { file: "faces/github/GithubFace.qml", icon: "1", label: I18n.t("widgets.variants.default", "Default") }
+                "default": { file: "faces/github/GithubFace.qml",        icon: "1", defaultWidth: 540, defaultHeight: 180, label: I18n.t("widgets.variants.default", "Default") },
+                "compact": { file: "faces/github/GithubFaceCompact.qml", icon: "2", defaultWidth: 300, defaultHeight: 210, label: I18n.t("widgets.variants.compact", "Compact") }
             }
+        },
+        "wellbeing": {
+            name: I18n.t("widgets.types.wellbeing", "Wellbeing"),
+            icon: String.fromCodePoint(0xF0109),
+            category: "info",
+            defaultWidth: 360,
+            defaultHeight: 290,
+            defaultVariant: "default",
+            variants: {
+                "default": { file: "faces/wellbeing/WellbeingFace.qml",        icon: "1", defaultWidth: 360, defaultHeight: 290, label: I18n.t("widgets.variants.default", "Default") },
+                "compact": { file: "faces/wellbeing/WellbeingFaceCompact.qml", icon: "2", defaultWidth: 280, defaultHeight: 104, label: I18n.t("widgets.variants.compact", "Compact") },
+                "circle":  { file: "faces/wellbeing/WellbeingFaceCircle.qml",  icon: "3", defaultWidth: 160, defaultHeight: 160, label: I18n.t("widgets.variants.circle", "Circle") },
+                "week":    { file: "faces/wellbeing/WellbeingFaceWeek.qml",    icon: "4", defaultWidth: 360, defaultHeight: 235, label: I18n.t("widgets.variants.week", "Week") }
+            },
+            additionalSettings: registry.usageCircleSettings
         },
         "calendar": {
             name: I18n.t("widgets.types.calendar", "Calendar"),

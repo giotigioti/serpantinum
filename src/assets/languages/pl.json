@@ -631,7 +631,8 @@
       "notes": "Notatki",
       "text": "Tekst",
       "uptime": "Czas pracy",
-      "calendar": "Kalendarz"
+      "calendar": "Kalendarz",
+      "wellbeing": "Cyfrowa równowaga"
     },
     "variants": {
       "digital": "Cyfrowy",
@@ -655,7 +656,8 @@
       "circle": "Koło",
       "graph": "Wykres",
       "cover": "Okładka",
-      "month": "Miesiąc"
+      "month": "Miesiąc",
+      "week": "Tydzień"
     },
     "presets": {
       "minimal": {
@@ -690,6 +692,7 @@
       "snakeSpeed": "Prędkość",
       "lyricsLines": "Linie",
       "lyricsAlignment": "Wyrównanie",
+      "lyricsFontSize": "Rozmiar czcionki",
       "textContent": "Tekst",
       "hideText": "Ukryj tekst",
       "lineThickness": "Grubość",
@@ -2231,7 +2234,7 @@
         "search_provider": {
           "title": "Dostawca wyszukiwania tapet",
           "desc": "Gdzie wybór tapet szuka tapet w internecie",
-          "ddg": "DuckDuckGo",
+          "ddg": "Wyszukiwanie w sieci",
           "wallhaven": "Wallhaven"
         },
         "picker_style": {
@@ -2887,12 +2890,11 @@
     "title": "Co nowego",
     "exit": "Wyjdź",
     "notes": {
-      "self_update": "Serpantinum aktualizuje się teraz samo: nowe wersje pobierają się w tle i instalują po ponownym uruchomieniu powłoki. Możesz też uruchomić serpantinum update",
-      "widgets": "Widżety czasu działania i kalendarza, wariant widżetu muzyki z okładką oraz przycisk duplikowania w edytorze widżetów",
-      "bar_modules": "Moduły paska czasu przed ekranem i mikrofonu oraz style fali i koła dla głośności",
-      "accent_colors": "Własne kolory akcentu dla modułów paska z próbnikiem kolorów",
-      "media_mini": "Styl mini paska dla modułu multimediów",
-      "preset_suggestions": "Sugestie obok presetów społeczności i do 10 obrazów w udostępnianych presetach"
+      "wellbeing_widget": "Widżet „Cyfrowa równowaga” na pulpit: wariant domyślny, kompaktowy, okrągły i tygodniowy",
+      "weather_widget": "Wygląd Material dla pogody i odświeżony pełny widżet pogody",
+      "christmas": "Świąteczne ozdoby na kalendarzu, czasie pracy i muzycznym widżecie z okładką",
+      "lockscreen_editor": "Edytor ekranu blokady: duplikowanie, przezroczystość samego tła i przesuwanie strzałkami",
+      "preset_fonts": "Presety społeczności zawierają teraz własną czcionkę, gdy Serpantinum jej nie ma"
     }
   }
 }
