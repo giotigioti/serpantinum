@@ -577,7 +577,8 @@
         "notifications": "Обавештења",
         "usage": "Коришћење система",
         "clock": "Сат",
-        "microphone": "Микрофон"
+        "microphone": "Микрофон",
+        "dock": "Док"
       },
       "position": {
         "title": "Положај траке",
@@ -985,6 +986,25 @@
           "title": "Прикажи проценат",
           "desc": "Прикажи проценат јачине микрофона"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "Апликације",
+          "desc": "Додајте, уклоните или промените редослед апликација у доку на траци",
+          "empty": "Ниједна апликација није подешена за док на траци"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "Стил фокуса",
+          "desc": "Изаберите визуелни изглед модула активног прозора",
+          "name": {
+            "default": "Подразумевано",
+            "prism": "Призма"
+          },
+          "default": "Дугме са иконицом звезде и насловом активног прозора",
+          "prism": "Дихроична стаклена капсула са спектралним одсјајима и таласом преламања"
+        }
       }
     },
     "theme": {
@@ -1181,6 +1201,7 @@
     },
     "file_picker": {
       "title": "Изабери слику",
+      "video_title": "Izaberite video",
       "input_placeholder": "Претражи...",
       "not_found": "Нема пронађених датотека",
       "no_file_selected": "Није изабрана датотека",
@@ -1189,6 +1210,7 @@
         "home": "Почетна фасцикла",
         "downloads": "Преузимања",
         "pictures": "Слике",
+        "videos": "Video zapisi",
         "music": "Глазба",
         "documents": "Документи"
       },
@@ -2220,6 +2242,7 @@
       "music": "Глазба",
       "weather": "Време",
       "image": "Слика",
+      "video": "Video",
       "visualizer": "Визуализатор",
       "user": "Корисник",
       "usage": "Коришћење",
@@ -2298,7 +2321,8 @@
       "textContent": "Текст",
       "updateRate": "Освежавања у минуту",
       "perMinute": "/мин",
-      "showVisualizer": "Прикажи визуализатор"
+      "showVisualizer": "Прикажи визуализатор",
+      "muted": "Bez zvuka"
     },
     "align": {
       "left": "Лево",
@@ -2899,11 +2923,11 @@
     "title": "Шта је ново",
     "exit": "Изађи",
     "notes": {
-      "wellbeing_widget": "Виџет „Добробит“ за радну површину: подразумевана, компактна, кружна и недељна варијанта",
-      "weather_widget": "Material изглед времена и освежен пуни виџет за време",
-      "christmas": "Божићни украси на календару, времену рада и музичком виџету са омотом",
-      "lockscreen_editor": "Уређивач закључаног екрана: дуплирање, провидност само позадине и померање стрелицама",
-      "preset_fonts": "Пресети заједнице сада укључују свој фонт када га Serpantinum нема"
+      "bar_dock": "Modul doka na traci sa izborom aplikacija",
+      "video_widget": "Video prikaz za vidžete",
+      "github_compact": "Kompaktna varijanta GitHub vidžeta",
+      "lyrics_font_size": "Podešavanje veličine fonta za prikaze tekstova pesama",
+      "wallpaper_bing": "Pretraga pozadina sada koristi Bing kao rezervu"
     }
   }
 }

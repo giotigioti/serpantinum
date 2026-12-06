@@ -568,7 +568,8 @@
         "clock": "Reloj",
         "notifications": "Notificaciones",
         "usage": "Uso del sistema",
-        "microphone": "Micrófono"
+        "microphone": "Micrófono",
+        "dock": "Dock"
       },
       "position": {
         "title": "Posición de la barra",
@@ -976,6 +977,25 @@
           "title": "Mostrar porcentaje",
           "desc": "Mostrar el porcentaje de volumen del micrófono"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "Aplicaciones",
+          "desc": "Añade, elimina o reordena las aplicaciones mostradas en el dock de la barra",
+          "empty": "No hay aplicaciones configuradas para el dock de la barra"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "Estilo de foco",
+          "desc": "Elige la apariencia visual del módulo de ventana activa",
+          "name": {
+            "default": "Predeterminado",
+            "prism": "Prisma"
+          },
+          "default": "Botón con icono de estrella y el título de la ventana activa",
+          "prism": "Cápsula de vidrio dicroico con cáusticas espectrales y barrido de refracción"
+        }
       }
     },
     "theme": {
@@ -1172,6 +1192,7 @@
     },
     "file_picker": {
       "title": "Elegir imagen",
+      "video_title": "Elegir video",
       "input_placeholder": "Buscar...",
       "not_found": "No se encontraron archivos",
       "no_file_selected": "Ningún archivo seleccionado",
@@ -1180,6 +1201,7 @@
         "home": "Carpeta personal",
         "downloads": "Descargas",
         "pictures": "Imágenes",
+        "videos": "Videos",
         "music": "Música",
         "documents": "Documentos"
       },
@@ -2212,6 +2234,7 @@
       "music": "Música",
       "weather": "Clima",
       "image": "Imagen",
+      "video": "Video",
       "visualizer": "Visualizador",
       "user": "Usuario",
       "usage": "Uso",
@@ -2290,7 +2313,8 @@
       "visualizerStyle": "Estilo del visualizador",
       "updateRate": "Actualizaciones por minuto",
       "perMinute": "/min",
-      "showVisualizer": "Mostrar visualizador"
+      "showVisualizer": "Mostrar visualizador",
+      "muted": "Silenciado"
     },
     "align": {
       "left": "Izquierda",
@@ -2891,11 +2915,11 @@
     "title": "Novedades",
     "exit": "Salir",
     "notes": {
-      "wellbeing_widget": "Widget de escritorio Bienestar con variantes predeterminada, compacta, circular y semanal",
-      "weather_widget": "Vista del clima Material y un widget del clima completo renovado",
-      "christmas": "Decoraciones navideñas en el calendario, el tiempo activo y el widget de música con portada",
-      "lockscreen_editor": "Editor de pantalla de bloqueo: duplicar, opacidad solo del fondo y mover con las flechas",
-      "preset_fonts": "Los ajustes preestablecidos de la comunidad ahora incluyen su fuente cuando Serpantinum no la trae"
+      "bar_dock": "Módulo de dock en la barra con selector de aplicaciones",
+      "video_widget": "Vista de vídeo para widgets",
+      "github_compact": "Variante compacta del widget de GitHub",
+      "lyrics_font_size": "Control de tamaño de fuente para las vistas de letras",
+      "wallpaper_bing": "La búsqueda de fondos ahora usa Bing como alternativa"
     }
   }
 }

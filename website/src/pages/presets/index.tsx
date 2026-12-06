@@ -1,9 +1,11 @@
-import {useCallback, useEffect, useRef, useState, type ReactNode} from 'react';
+import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import AuthBar from '@site/src/components/Presets/AuthBar';
 import FreshPicks, {useFreshPicks} from '@site/src/components/Presets/FreshPicks';
 import PresetCard from '@site/src/components/Presets/PresetCard';
+import {useExploreGaps, useExplorePicks, withExplorePicks} from '@site/src/components/Presets/explore';
 import {
   apiFetch,
   errorText,
@@ -12,6 +14,12 @@ import {
   useSession,
   type PresetSummary,
 } from '@site/src/components/Presets/api';
+import {
+  fetchBrowsePage,
+  getCachedBrowsePage,
+  preloadViewRoute,
+  rememberSummaries,
+} from '@site/src/components/Presets/cache';
 import styles from '@site/src/components/Presets/styles.module.css';
 
 type Sort = 'trending' | 'popular' | 'new';
@@ -50,6 +58,27 @@ interface ListResponse {
   next: string | null;
 }
 
+const SNAPSHOT_KEY = 'presets:browse';
+
+interface Snapshot {
+  search: string;
+  items: PresetSummary[];
+  next: string | null;
+  picks: PresetSummary[];
+  gaps: number[];
+  fresh: PresetSummary[];
+  scroll: number;
+}
+
+function readSnapshot(): Snapshot | null {
+  try {
+    const snapshot = JSON.parse(sessionStorage.getItem(SNAPSHOT_KEY) ?? 'null') as Snapshot | null;
+    return snapshot?.search === window.location.search ? snapshot : null;
+  } catch {
+    return null;
+  }
+}
+
 function Browse(): ReactNode {
   const base = usePresetsApi();
   const session = useSession();
@@ -67,13 +96,25 @@ function Browse(): ReactNode {
   const [color, setColor] = useState(() => new URLSearchParams(window.location.search).get('color') ?? '');
   const [author, setAuthor] = useState(() => new URLSearchParams(window.location.search).get('author') ?? '');
   const [liked, setLiked] = useState(() => new URLSearchParams(window.location.search).get('liked') === '1');
-  const [items, setItems] = useState<PresetSummary[]>([]);
-  const [next, setNext] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [restored] = useState(() => {
+    const snap = readSnapshot();
+    if (snap) rememberSummaries([...snap.items, ...snap.picks, ...snap.fresh]);
+    return snap;
+  });
+  const [items, setItems] = useState<PresetSummary[]>(restored?.items ?? []);
+  const [next, setNext] = useState<string | null>(restored?.next ?? null);
+  const [loading, setLoading] = useState(!restored);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const requestRef = useRef(0);
+  const skipFetchRef = useRef<string | null>(null);
+  const gapsRef = useRef<number[]>(restored?.gaps ?? []);
+
+  useEffect(() => {
+    const timer = setTimeout(preloadViewRoute, 120);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -97,7 +138,10 @@ function Browse(): ReactNode {
     [sort, debounced, tag, color, author, liked],
   );
 
+  const searchRef = useRef(window.location.search);
+
   useEffect(() => {
+    searchRef.current = window.location.search;
     sessionStorage.setItem('presets:search', window.location.search);
   }, [sort, debounced, tag, color, author, liked]);
 
@@ -110,12 +154,26 @@ function Browse(): ReactNode {
 
   const listReady = !liked || session.ready;
 
+  if (restored && skipFetchRef.current === null) skipFetchRef.current = `${buildPath()}#0`;
+
   useEffect(() => {
     if (!listReady) return;
+    const path = buildPath();
+    const key = `${path}#${reloadKey}`;
+    if (key === skipFetchRef.current) return;
+    skipFetchRef.current = '';
     const id = ++requestRef.current;
+    const cached = reloadKey === 0 ? getCachedBrowsePage(base, path, liked) : null;
+    if (cached) {
+      setItems(cached.presets);
+      setNext(cached.next);
+      setError('');
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError('');
-    apiFetch<ListResponse>(base, buildPath(), {auth: liked})
+    fetchBrowsePage(base, path, liked, reloadKey > 0)
       .then((data) => {
         if (id !== requestRef.current) return;
         setItems(data.presets);
@@ -138,6 +196,7 @@ function Browse(): ReactNode {
     apiFetch<ListResponse>(base, buildPath(next), {auth: liked})
       .then((data) => {
         if (id !== requestRef.current) return;
+        rememberSummaries(data.presets);
         setItems((current) => {
           const seen = new Set(current.map((item) => item.id));
           return [...current, ...data.presets.filter((item) => !seen.has(item.id))];
@@ -184,7 +243,53 @@ function Browse(): ReactNode {
     selectAuthor(mine ? '' : session.me.login);
   };
 
-  const fresh = useFreshPicks(base, sort === 'trending' && !debounced && !tag && !color && !author && !liked);
+  const browsingTrending = sort === 'trending' && !debounced && !tag && !color && !author && !liked;
+  const fresh = useFreshPicks(base, browsingTrending, restored?.fresh);
+  const explorePicks = useExplorePicks(base, browsingTrending, loading || error ? 0 : items.length, restored?.picks);
+  const exploreGap = useExploreGaps(gapsRef);
+  const cards = useMemo(
+    () => withExplorePicks(items, explorePicks, new Set([...items, ...fresh].map((preset) => preset.id)), exploreGap),
+    [items, explorePicks, fresh, exploreGap],
+  );
+
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [columns, setColumns] = useState(1);
+
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return undefined;
+    const measure = () => setColumns(getComputedStyle(grid).gridTemplateColumns.split(' ').length || 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
+
+  const fullRows = next && cards.length >= columns ? cards.length - (cards.length % columns) : cards.length;
+  const visibleCards = cards.slice(0, fullRows);
+
+  const snapshotRef = useRef<Omit<Snapshot, 'gaps' | 'scroll'> | null>(null);
+
+  useEffect(() => {
+    snapshotRef.current =
+      loading || error ? null : {search: searchRef.current, items, next, picks: explorePicks, fresh};
+  });
+
+  useLayoutEffect(() => {
+    sessionStorage.removeItem(SNAPSHOT_KEY);
+    if (restored) queueMicrotask(() => window.scrollTo(0, restored.scroll));
+    return () => {
+      const snapshot = snapshotRef.current;
+      if (snapshot && /\/presets\/view\/?$/.test(window.location.pathname)) {
+        sessionStorage.setItem(
+          SNAPSHOT_KEY,
+          JSON.stringify({...snapshot, gaps: gapsRef.current, scroll: window.scrollY}),
+        );
+      } else {
+        sessionStorage.removeItem(SNAPSHOT_KEY);
+      }
+    };
+  }, [restored]);
 
   const chipTags = tag && !topTags.some((entry) => entry.tag === tag) ? [{tag, count: 0}, ...topTags] : topTags;
   const visibleTags = chipTags.filter((entry, index) => index < VISIBLE_TAGS || entry.tag === tag);
@@ -355,7 +460,7 @@ function Browse(): ReactNode {
 
       <div className={fresh.length > 0 ? styles.browseWithFresh : undefined}>
         <div>
-          <div className={styles.grid}>
+          <div ref={gridRef} className={styles.grid}>
             {loading &&
               Array.from({length: 8}, (_, index) => <div key={index} className={styles.skeleton} />)}
             {!loading && error && (
@@ -374,8 +479,15 @@ function Browse(): ReactNode {
               </div>
             )}
             {!loading &&
-              items.map((preset) => (
-                <PresetCard key={preset.id} preset={preset} onAuthor={selectAuthor} />
+              visibleCards.map(({preset, isNew}, index) => (
+                <PresetCard
+                  key={preset.id}
+                  base={base}
+                  preset={preset}
+                  isNew={isNew}
+                  priority={index < 8 ? 'high' : 'lazy'}
+                  onAuthor={selectAuthor}
+                />
               ))}
           </div>
 
@@ -387,15 +499,27 @@ function Browse(): ReactNode {
             </div>
           )}
         </div>
-        {fresh.length > 0 && <FreshPicks items={fresh} />}
+        {fresh.length > 0 && <FreshPicks base={base} items={fresh} />}
       </div>
     </div>
   );
 }
 
+function browseBootScript(apiBase: string): string {
+  return `(function(){try{if(document.readyState!=='loading'||window.__serpBooted)return;window.__serpBooted=1;var b=${JSON.stringify(apiBase)};if(!b)return;var sp=new URLSearchParams(location.search);if(sp.get('liked')==='1')return;var s=sp.get('sort');s=(s==='popular'||s==='new')?s:'trending';var q=(sp.get('q')||'').trim(),t=sp.get('tag')||'',c=sp.get('color')||'',a=sp.get('author')||'';var p=new URLSearchParams({sort:s});if(q)p.set('q',q);if(t)p.set('tag',t);if(c)p.set('color',c);if(a)p.set('author',a);var st=window.__serpPrefetch=window.__serpPrefetch||{};var grab=function(u){return st[u]=st[u]||fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};var rx=/^https:\\/\\/(raw\\.githubusercontent\\.com|github\\.com)\\//i;var pre=function(u,ws,defW,qVal,sz){if(!u)return;var img=new Image();img.decoding='async';if(rx.test(u)){var raw=encodeURIComponent(u.replace(/^https?:\\/\\//i,''));img.sizes=sz;img.srcset=ws.map(function(w){return 'https://wsrv.nl/?url='+raw+'&w='+w+'&output=webp&q='+qVal+'&we '+w+'w'}).join(', ');img.src='https://wsrv.nl/?url='+raw+'&w='+defW+'&output=webp&q='+qVal+'&we'}else{img.src=u}};var listUrl=b+'/v1/presets?'+p.toString();var cw=window.devicePixelRatio>1.4?640:420;var tw=window.devicePixelRatio>1.4?256:160;grab(listUrl).then(function(d){if(!d||!d.presets)return;for(var i=0;i<8&&i<d.presets.length;i++)pre(d.presets[i].previewUrl,[420,640,960],cw,84,'(max-width: 640px) 95vw, (max-width: 1100px) 46vw, (max-width: 1340px) 30vw, 24vw')});grab(b+'/v1/tags');if(s==='trending'&&!q&&!t&&!c&&!a){grab(b+'/v1/fresh').then(function(d){if(!d||!d.presets)return;for(var i=0;i<d.presets.length;i++)pre(d.presets[i].previewUrl,[160,256,384],tw,82,'128px')});}}catch(e){}})();`;
+}
+
 export default function PresetsPage(): ReactNode {
+  const apiBase = usePresetsApi();
   return (
     <Layout title="Community presets" description="Browse and install Serpantinum presets shared by the community">
+      <Head>
+        {apiBase && <link rel="preconnect" href={apiBase} crossOrigin="anonymous" />}
+        <link rel="preconnect" href="https://wsrv.nl" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
+        <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
+        {apiBase && <script>{browseBootScript(apiBase)}</script>}
+      </Head>
       <BrowserOnly>{() => <Browse />}</BrowserOnly>
     </Layout>
   );

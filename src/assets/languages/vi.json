@@ -568,7 +568,8 @@
         "clock": "Đồng hồ",
         "notifications": "Thông báo",
         "usage": "Mức sử dụng hệ thống",
-        "microphone": "Micrô"
+        "microphone": "Micrô",
+        "dock": "Dock"
       },
       "position": {
         "title": "Vị trí thanh tác vụ",
@@ -976,6 +977,25 @@
           "title": "Hiển thị phần trăm",
           "desc": "Hiển thị phần trăm âm lượng micrô"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "Ứng dụng",
+          "desc": "Thêm, xóa hoặc sắp xếp lại các ứng dụng hiển thị trong dock trên thanh",
+          "empty": "Không có ứng dụng nào được cấu hình cho dock trên thanh"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "Kiểu tiêu điểm",
+          "desc": "Chọn giao diện hiển thị của mô-đun cửa sổ đang hoạt động",
+          "name": {
+            "default": "Mặc định",
+            "prism": "Lăng kính"
+          },
+          "default": "Nút biểu tượng ngôi sao cùng tiêu đề cửa sổ đang hoạt động",
+          "prism": "Viên nang kính lưỡng sắc với vân sáng phổ và sóng khúc xạ"
+        }
       }
     },
     "theme": {
@@ -1172,6 +1192,7 @@
     },
     "file_picker": {
       "title": "Chọn hình ảnh",
+      "video_title": "Chọn video",
       "input_placeholder": "Tìm kiếm...",
       "not_found": "Không tìm thấy tệp nào",
       "no_file_selected": "Chưa chọn tệp nào",
@@ -1180,6 +1201,7 @@
         "home": "Thư mục cá nhân",
         "downloads": "Tải xuống",
         "pictures": "Hình ảnh",
+        "videos": "Video",
         "music": "Âm nhạc",
         "documents": "Tài liệu"
       },
@@ -2211,6 +2233,7 @@
       "music": "Nhạc",
       "weather": "Thời tiết",
       "image": "Hình ảnh",
+      "video": "Video",
       "visualizer": "Trình trực quan hóa",
       "user": "Người dùng",
       "usage": "Mức sử dụng",
@@ -2289,7 +2312,8 @@
       "visualizerStyle": "Kiểu trình hiển thị",
       "updateRate": "Số lần cập nhật mỗi phút",
       "perMinute": "/phút",
-      "showVisualizer": "Hiện bộ hiển thị âm thanh"
+      "showVisualizer": "Hiện bộ hiển thị âm thanh",
+      "muted": "Tắt tiếng"
     },
     "align": {
       "left": "Trái",
@@ -2890,11 +2914,11 @@
     "title": "Có gì mới",
     "exit": "Thoát",
     "notes": {
-      "wellbeing_widget": "Tiện ích Sức khỏe số trên màn hình với các kiểu mặc định, thu gọn, hình tròn và theo tuần",
-      "weather_widget": "Giao diện thời tiết Material và tiện ích thời tiết đầy đủ được làm mới",
-      "christmas": "Trang trí Giáng sinh trên tiện ích lịch, thời gian hoạt động và nhạc có ảnh bìa",
-      "lockscreen_editor": "Trình chỉnh sửa màn hình khóa: nhân bản, độ mờ chỉ cho nền và di chuyển bằng phím mũi tên",
-      "preset_fonts": "Cài đặt sẵn của cộng đồng giờ kèm phông chữ riêng khi Serpantinum không có sẵn"
+      "bar_dock": "Mô-đun dock trên thanh với trình chọn ứng dụng",
+      "video_widget": "Giao diện video cho widget",
+      "github_compact": "Biến thể thu gọn của widget GitHub",
+      "lyrics_font_size": "Điều chỉnh cỡ chữ cho các giao diện lời bài hát",
+      "wallpaper_bing": "Tìm kiếm hình nền giờ dùng Bing làm phương án dự phòng"
     }
   }
 }

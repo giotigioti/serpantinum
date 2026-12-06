@@ -568,7 +568,8 @@
         "notifications": "Notifications",
         "usage": "System usage",
         "clock": "Clock",
-        "microphone": "Microphone"
+        "microphone": "Microphone",
+        "dock": "Dock"
       },
       "position": {
         "title": "Bar position",
@@ -976,6 +977,25 @@
           "title": "Show percentage",
           "desc": "Display the numeric microphone volume percentage"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "Applications",
+          "desc": "Add, remove or reorder applications displayed in the bar dock",
+          "empty": "No applications configured for the bar dock"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "Focus style",
+          "desc": "Choose the visual appearance of the active window module",
+          "name": {
+            "default": "Default",
+            "prism": "Prism"
+          },
+          "default": "Star icon button with the active window title",
+          "prism": "Dichroic glass capsule with spectral caustics and a refraction sweep"
+        }
       }
     },
     "theme": {
@@ -1172,6 +1192,7 @@
     },
     "file_picker": {
       "title": "Choose image",
+      "video_title": "Choose video",
       "input_placeholder": "Search...",
       "not_found": "No files found",
       "no_file_selected": "No file selected",
@@ -1180,6 +1201,7 @@
         "home": "Home",
         "downloads": "Downloads",
         "pictures": "Pictures",
+        "videos": "Videos",
         "music": "Music",
         "documents": "Documents"
       },
@@ -2211,6 +2233,7 @@
       "music": "Music",
       "weather": "Weather",
       "image": "Image",
+      "video": "Video",
       "visualizer": "Visualizer",
       "user": "User",
       "usage": "Usage",
@@ -2289,7 +2312,8 @@
       "textContent": "Text",
       "updateRate": "Updates per minute",
       "perMinute": "/min",
-      "showVisualizer": "Show visualizer"
+      "showVisualizer": "Show visualizer",
+      "muted": "Muted"
     },
     "align": {
       "left": "Left",
@@ -2890,11 +2914,11 @@
     "title": "What's new",
     "exit": "Exit",
     "notes": {
-      "wellbeing_widget": "Wellbeing desktop widget with default, compact, circle and week variants",
-      "weather_widget": "Material weather face and a restyled full weather widget",
-      "christmas": "Christmas decorations on the calendar, uptime and cover music faces",
-      "lockscreen_editor": "Lock screen editor: duplicate, background-only opacity and arrow key nudging",
-      "preset_fonts": "Community presets now include their font when Serpantinum doesn't bundle it"
+      "bar_dock": "Bar dock module with an app picker",
+      "video_widget": "Video widget face",
+      "github_compact": "Compact variant for the GitHub widget",
+      "lyrics_font_size": "Font size control for the lyrics faces",
+      "wallpaper_bing": "Wallpaper search now has a Bing fallback"
     }
   }
 }

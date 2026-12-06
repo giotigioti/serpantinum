@@ -568,7 +568,8 @@
         "clock": "Uhr",
         "notifications": "Benachrichtigungen",
         "usage": "Systemauslastung",
-        "microphone": "Mikrofon"
+        "microphone": "Mikrofon",
+        "dock": "Dock"
       },
       "position": {
         "title": "Leistenposition",
@@ -976,6 +977,25 @@
           "title": "Prozent anzeigen",
           "desc": "Mikrofonlautstärke in Prozent anzeigen"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "Anwendungen",
+          "desc": "Anwendungen im Leisten-Dock hinzufügen, entfernen oder neu anordnen",
+          "empty": "Keine Anwendungen für das Leisten-Dock konfiguriert"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "Fokus-Stil",
+          "desc": "Visuelles Erscheinungsbild des Moduls für das aktive Fenster wählen",
+          "name": {
+            "default": "Standard",
+            "prism": "Prisma"
+          },
+          "default": "Stern-Symbolbutton mit dem Titel des aktiven Fensters",
+          "prism": "Dichroitische Glaskapsel mit Spektralkaustik und Brechungswelle"
+        }
       }
     },
     "theme": {
@@ -1172,6 +1192,7 @@
     },
     "file_picker": {
       "title": "Bild auswählen",
+      "video_title": "Video auswählen",
       "input_placeholder": "Suchen...",
       "not_found": "Keine Dateien gefunden",
       "no_file_selected": "Keine Datei ausgewählt",
@@ -1180,6 +1201,7 @@
         "home": "Persönlicher Ordner",
         "downloads": "Downloads",
         "pictures": "Bilder",
+        "videos": "Videos",
         "music": "Musik",
         "documents": "Dokumente"
       },
@@ -2212,6 +2234,7 @@
       "music": "Musik",
       "weather": "Wetter",
       "image": "Bild",
+      "video": "Video",
       "visualizer": "Visualisierer",
       "user": "Benutzer",
       "usage": "Auslastung",
@@ -2290,7 +2313,8 @@
       "visualizerStyle": "Visualizer-Stil",
       "updateRate": "Aktualisierungen pro Minute",
       "perMinute": "/min",
-      "showVisualizer": "Visualisierer anzeigen"
+      "showVisualizer": "Visualisierer anzeigen",
+      "muted": "Stumm"
     },
     "align": {
       "left": "Links",
@@ -2891,11 +2915,11 @@
     "title": "Was ist neu",
     "exit": "Beenden",
     "notes": {
-      "wellbeing_widget": "Wohlbefinden-Desktop-Widget mit Standard-, Kompakt-, Kreis- und Wochenvariante",
-      "weather_widget": "Material-Wetteransicht und ein überarbeitetes vollständiges Wetter-Widget",
-      "christmas": "Weihnachtsdeko für Kalender, Laufzeit und das Cover-Musik-Widget",
-      "lockscreen_editor": "Sperrbildschirm-Editor: Duplizieren, Deckkraft nur für den Hintergrund und Verschieben mit Pfeiltasten",
-      "preset_fonts": "Community-Presets bringen jetzt ihre Schriftart mit, wenn Serpantinum sie nicht enthält"
+      "bar_dock": "Leisten-Dock-Modul mit App-Auswahl",
+      "video_widget": "Video-Ansicht für Widgets",
+      "github_compact": "Kompakte Variante des GitHub-Widgets",
+      "lyrics_font_size": "Schriftgrößenregler für die Liedtext-Ansichten",
+      "wallpaper_bing": "Die Hintergrundbildsuche greift jetzt auf Bing zurück"
     }
   }
 }

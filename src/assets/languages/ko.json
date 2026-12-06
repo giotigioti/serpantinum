@@ -568,7 +568,8 @@
         "clock": "시계",
         "notifications": "알림",
         "usage": "시스템 사용량",
-        "microphone": "마이크"
+        "microphone": "마이크",
+        "dock": "도크"
       },
       "position": {
         "title": "바 위치",
@@ -976,6 +977,25 @@
           "title": "백분율 표시",
           "desc": "마이크 볼륨 백분율 표시"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "애플리케이션",
+          "desc": "바 도크에 표시되는 애플리케이션을 추가, 제거하거나 순서를 변경합니다",
+          "empty": "바 도크에 구성된 애플리케이션이 없습니다"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "포커스 스타일",
+          "desc": "활성 창 모듈의 시각적 스타일을 선택합니다",
+          "name": {
+            "default": "기본",
+            "prism": "프리즘"
+          },
+          "default": "별 아이콘 버튼과 활성 창 제목",
+          "prism": "스펙트럼 커스틱과 굴절 파동이 흐르는 다이크로익 유리 캡슐"
+        }
       }
     },
     "theme": {
@@ -1172,6 +1192,7 @@
     },
     "file_picker": {
       "title": "이미지 선택",
+      "video_title": "동영상 선택",
       "input_placeholder": "검색...",
       "not_found": "파일을 찾을 수 없습니다",
       "no_file_selected": "선택된 파일 없음",
@@ -1180,6 +1201,7 @@
         "home": "홈",
         "downloads": "다운로드",
         "pictures": "사진",
+        "videos": "동영상",
         "music": "음악",
         "documents": "문서"
       },
@@ -2211,6 +2233,7 @@
       "music": "음악",
       "weather": "날씨",
       "image": "이미지",
+      "video": "동영상",
       "visualizer": "시각화 도구",
       "user": "사용자",
       "usage": "사용량",
@@ -2289,7 +2312,8 @@
       "visualizerStyle": "비주얼라이저 스타일",
       "updateRate": "분당 업데이트",
       "perMinute": "/분",
-      "showVisualizer": "비주얼라이저 표시"
+      "showVisualizer": "비주얼라이저 표시",
+      "muted": "음소거"
     },
     "align": {
       "left": "왼쪽",
@@ -2890,11 +2914,11 @@
     "title": "새로운 기능",
     "exit": "나가기",
     "notes": {
-      "wellbeing_widget": "기본, 컴팩트, 원형, 주간 형태를 갖춘 사용 시간 데스크톱 위젯",
-      "weather_widget": "Material 날씨 화면과 새롭게 디자인된 전체 날씨 위젯",
-      "christmas": "캘린더, 가동 시간, 커버 음악 위젯의 크리스마스 장식",
-      "lockscreen_editor": "잠금 화면 편집기: 복제, 배경 전용 불투명도, 화살표 키로 위치 조정",
-      "preset_fonts": "Serpantinum에 포함되지 않은 글꼴은 이제 커뮤니티 프리셋에 함께 포함됩니다"
+      "bar_dock": "앱 선택기가 있는 바 독 모듈",
+      "video_widget": "위젯용 비디오 페이스",
+      "github_compact": "GitHub 위젯의 컴팩트 버전",
+      "lyrics_font_size": "가사 페이스의 글꼴 크기 조절",
+      "wallpaper_bing": "배경화면 검색이 이제 Bing으로 대체 검색합니다"
     }
   }
 }

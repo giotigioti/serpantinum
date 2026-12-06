@@ -568,7 +568,8 @@
         "notifications": "Obavijesti",
         "usage": "Korištenje sustava",
         "clock": "Sat",
-        "microphone": "Mikrofon"
+        "microphone": "Mikrofon",
+        "dock": "Dock"
       },
       "position": {
         "title": "Položaj trake",
@@ -976,6 +977,25 @@
           "title": "Prikaži postotak",
           "desc": "Prikaži postotak glasnoće mikrofona"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "Aplikacije",
+          "desc": "Dodajte, uklonite ili promijenite redoslijed aplikacija u docku na traci",
+          "empty": "Nijedna aplikacija nije konfigurirana za dock na traci"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "Stil fokusa",
+          "desc": "Odaberite vizualni izgled modula aktivnog prozora",
+          "name": {
+            "default": "Zadano",
+            "prism": "Prizma"
+          },
+          "default": "Gumb sa zvjezdicom i naslovom aktivnog prozora",
+          "prism": "Dikroična staklena kapsula sa spektralnim odsjajima i valom loma"
+        }
       }
     },
     "theme": {
@@ -1172,6 +1192,7 @@
     },
     "file_picker": {
       "title": "Odaberi sliku",
+      "video_title": "Odaberite video",
       "input_placeholder": "Pretraži...",
       "not_found": "Nema pronađenih datoteka",
       "no_file_selected": "Nije odabrana datoteka",
@@ -1180,6 +1201,7 @@
         "home": "Početna mapa",
         "downloads": "Preuzimanja",
         "pictures": "Slike",
+        "videos": "Videozapisi",
         "music": "Glazba",
         "documents": "Dokumenti"
       },
@@ -2211,6 +2233,7 @@
       "music": "Glazba",
       "weather": "Vrijeme",
       "image": "Slika",
+      "video": "Video",
       "visualizer": "Vizualizator",
       "user": "Korisnik",
       "usage": "Korištenje",
@@ -2289,7 +2312,8 @@
       "textContent": "Tekst",
       "updateRate": "Osvježavanja u minuti",
       "perMinute": "/min",
-      "showVisualizer": "Prikaži vizualizator"
+      "showVisualizer": "Prikaži vizualizator",
+      "muted": "Bez zvuka"
     },
     "align": {
       "left": "Lijevo",
@@ -2890,11 +2914,11 @@
     "title": "Što je novo",
     "exit": "Izlaz",
     "notes": {
-      "wellbeing_widget": "Widget „Dobrobit” za radnu površinu: zadana, kompaktna, kružna i tjedna varijanta",
-      "weather_widget": "Material izgled vremena i osvježeni puni widget za vrijeme",
-      "christmas": "Božićni ukrasi na kalendaru, vremenu rada i glazbenom widgetu s omotom",
-      "lockscreen_editor": "Uređivač zaključanog zaslona: dupliciranje, prozirnost samo pozadine i pomicanje strelicama",
-      "preset_fonts": "Predlošci zajednice sada uključuju svoj font kada ga Serpantinum nema"
+      "bar_dock": "Modul doka na traci s odabirom aplikacija",
+      "video_widget": "Video prikaz za widgete",
+      "github_compact": "Kompaktna varijanta GitHub widgeta",
+      "lyrics_font_size": "Podešavanje veličine fonta za prikaze tekstova pjesama",
+      "wallpaper_bing": "Pretraga pozadina sada koristi Bing kao rezervu"
     }
   }
 }

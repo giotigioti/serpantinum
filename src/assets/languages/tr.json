@@ -568,7 +568,8 @@
         "clock": "Saat",
         "notifications": "Bildirimler",
         "usage": "Sistem kullanımı",
-        "microphone": "Mikrofon"
+        "microphone": "Mikrofon",
+        "dock": "Dock"
       },
       "position": {
         "title": "Çubuk konumu",
@@ -976,6 +977,25 @@
           "title": "Yüzdeyi göster",
           "desc": "Mikrofon ses seviyesini yüzde olarak göster"
         }
+      },
+      "dock": {
+        "apps": {
+          "title": "Uygulamalar",
+          "desc": "Çubuk dock üzerinde gösterilen uygulamaları ekleyin, kaldırın veya sıralayın",
+          "empty": "Çubuk dock için yapılandırılmış uygulama yok"
+        }
+      },
+      "focus": {
+        "style": {
+          "title": "Odak stili",
+          "desc": "Etkin pencere modülünün görsel görünümünü seçin",
+          "name": {
+            "default": "Varsayılan",
+            "prism": "Prizma"
+          },
+          "default": "Etkin pencere başlığıyla yıldız simgesi düğmesi",
+          "prism": "Spektral kostikler ve kırılma dalgalı dikroik cam kapsül"
+        }
       }
     },
     "theme": {
@@ -1172,6 +1192,7 @@
     },
     "file_picker": {
       "title": "Görsel seçin",
+      "video_title": "Video seç",
       "input_placeholder": "Ara...",
       "not_found": "Dosya bulunamadı",
       "no_file_selected": "Dosya seçilmedi",
@@ -1180,6 +1201,7 @@
         "home": "Ev",
         "downloads": "İndirilenler",
         "pictures": "Resimler",
+        "videos": "Videolar",
         "music": "Müzik",
         "documents": "Belgeler"
       },
@@ -2211,6 +2233,7 @@
       "music": "Müzik",
       "weather": "Hava Durumu",
       "image": "Görsel",
+      "video": "Video",
       "visualizer": "Görselleştirici",
       "user": "Kullanıcı",
       "usage": "Kullanım",
@@ -2289,7 +2312,8 @@
       "visualizerStyle": "Görselleştirici stili",
       "updateRate": "Dakikadaki güncelleme",
       "perMinute": "/dk",
-      "showVisualizer": "Görselleştiriciyi göster"
+      "showVisualizer": "Görselleştiriciyi göster",
+      "muted": "Sessiz"
     },
     "align": {
       "left": "Sol",
@@ -2890,11 +2914,11 @@
     "title": "Yenilikler",
     "exit": "Çık",
     "notes": {
-      "wellbeing_widget": "Varsayılan, kompakt, daire ve hafta türleriyle Dijital Denge masaüstü widget'ı",
-      "weather_widget": "Material hava durumu görünümü ve yenilenen tam hava durumu widget'ı",
-      "christmas": "Takvim, çalışma süresi ve kapaklı müzik widget'larında yılbaşı süsleri",
-      "lockscreen_editor": "Kilit ekranı düzenleyicisi: çoğaltma, yalnızca arka plan opaklığı ve ok tuşlarıyla kaydırma",
-      "preset_fonts": "Topluluk ön ayarları artık Serpantinum'da olmayan yazı tiplerini de içeriyor"
+      "bar_dock": "Uygulama seçicili çubuk dock modülü",
+      "video_widget": "Video widget görünümü",
+      "github_compact": "GitHub widget'ı için kompakt varyant",
+      "lyrics_font_size": "Şarkı sözü görünümleri için yazı tipi boyutu ayarı",
+      "wallpaper_bing": "Duvar kağıdı araması artık yedek olarak Bing kullanıyor"
     }
   }
 }
